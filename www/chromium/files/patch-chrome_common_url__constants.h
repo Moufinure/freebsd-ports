@@ -1,6 +1,6 @@
---- chrome/common/url_constants.h.orig	2025-03-05 08:14:56 UTC
+--- chrome/common/url_constants.h.orig	2025-05-05 10:57:53 UTC
 +++ chrome/common/url_constants.h
-@@ -978,7 +978,7 @@ inline constexpr char kOutdatedPluginLearnMoreURL[] =
+@@ -983,7 +983,7 @@ inline constexpr char kOutdatedPluginLearnMoreURL[] =
  inline constexpr char kPhoneHubPermissionLearnMoreURL[] =
      "https://support.google.com/chromebook?p=multidevice";
  

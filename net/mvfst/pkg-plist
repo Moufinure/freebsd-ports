@@ -134,9 +134,11 @@ include/quic/happyeyeballs/QuicHappyEyeballsFunctions.h
 include/quic/logging/BaseQLogger.h
 include/quic/logging/FileQLogger.h
 include/quic/logging/QLogger.h
+include/quic/logging/QLoggerCommon.h
 include/quic/logging/QLoggerConstants.h
 include/quic/logging/QLoggerTypes.h
 include/quic/loss/QuicLossFunctions.h
+include/quic/mvfst-config.h
 include/quic/observer/SocketObserverContainer.h
 include/quic/observer/SocketObserverInterface.h
 include/quic/observer/SocketObserverTypes.h

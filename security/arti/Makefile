@@ -1,10 +1,10 @@
 PORTNAME=	arti
-DISTVERSION=	1.4.1
+DISTVERSION=	1.4.3
 CATEGORIES=	security
 
 MAINTAINER=	cs@FreeBSD.org
 COMMENT=	Implementation of Tor, in Rust
-WWW=		https://arti.torproject.org/
+WWW=		https://tpo.pages.torproject.net/core/arti/
 
 LICENSE=	MIT
 
@@ -14,7 +14,7 @@ LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 FLAVORS=	default full
 full_PKGNAMESUFFIX=	-full
-USES=		cargo sqlite ssl
+USES=		cargo sqlite ssl llvm
 USE_RC_SUBR=	arti
 GROUPS=		_arti
 USERS=		_arti
@@ -23,7 +23,7 @@ PLIST_SUB=	USERS="${USERS}" GROUPS="${GROUPS}"
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.torproject.org
 GL_ACCOUNT=	tpo/core
-GL_TAGNAME=	590c6d748881807873d3e31d03b70938949e2d5c
+GL_TAGNAME=	37c0c70ac5cacf49960b4ad91fddcd695708d6c2
 CARGO_INSTALL=	no
 default_DESCR=	${.CURDIR}/pkg-descr
 full_DESCR=	${.CURDIR}/pkg-descr-full

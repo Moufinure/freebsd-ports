@@ -97,7 +97,9 @@
     SUBDIR += gcc13-devel
     SUBDIR += gcc14
     SUBDIR += gcc14-devel
+    SUBDIR += gcc15
     SUBDIR += gcc15-devel
+    SUBDIR += gcc16-devel
     SUBDIR += gcc6-aux
     SUBDIR += gforth
     SUBDIR += ghc
@@ -215,7 +217,6 @@
     SUBDIR += myrddin
     SUBDIR += nawk
     SUBDIR += nbfc
-    SUBDIR += neko
     SUBDIR += neocmakelsp
     SUBDIR += nesasm
     SUBDIR += newlisp
@@ -303,7 +304,6 @@
     SUBDIR += python
     SUBDIR += python-doc-html
     SUBDIR += python-doc-pdf-a4
-    SUBDIR += python-doc-pdf-letter
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
@@ -312,7 +312,7 @@
     SUBDIR += python3
     SUBDIR += python310
     SUBDIR += python311
-    SUBDIR += python38
+    SUBDIR += python312
     SUBDIR += python39
     SUBDIR += qmasm
     SUBDIR += quickjs
@@ -330,9 +330,10 @@
     SUBDIR += rhino
     SUBDIR += rizin
     SUBDIR += rizin-cutter
-    SUBDIR += ruby31
     SUBDIR += ruby32
     SUBDIR += ruby33
+    SUBDIR += ruby34
+    SUBDIR += ruby35
     SUBDIR += rubygem-rb_sys
     SUBDIR += rubygem-ruby_language_server
     SUBDIR += runawk
@@ -350,6 +351,7 @@
     SUBDIR += scheme48
     SUBDIR += scm
     SUBDIR += scratch
+    SUBDIR += scryer-prolog
     SUBDIR += sdcc
     SUBDIR += see
     SUBDIR += seed7
@@ -384,6 +386,7 @@
     SUBDIR += tclX
     SUBDIR += tolua
     SUBDIR += tolua++
+    SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
     SUBDIR += typstfmt
     SUBDIR += typstyle

@@ -1,5 +1,5 @@
 PORTNAME=	git-absorb
-DISTVERSION=	0.7.0
+DISTVERSION=	0.8.0
 CATEGORIES=	devel
 
 MAINTAINER=	eduardo@FreeBSD.org

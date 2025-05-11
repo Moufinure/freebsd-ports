@@ -1,6 +1,5 @@
     COMMENT = X11 toolkits
 
-    SUBDIR += SoXt
     SUBDIR += Xmt
     SUBDIR += amtk
     SUBDIR += aquamarine
@@ -240,7 +239,6 @@
     SUBDIR += scintilla
     SUBDIR += sdl2_pango
     SUBDIR += sdl_pango
-    SUBDIR += shared-desktop-ontologies
     SUBDIR += skinlf
     SUBDIR += soqt
     SUBDIR += swt
@@ -262,6 +260,7 @@
     SUBDIR += wlroots015
     SUBDIR += wlroots017
     SUBDIR += wlroots018
+    SUBDIR += wlroots019
     SUBDIR += wmapp
     SUBDIR += wxgtk30
     SUBDIR += wxgtk32

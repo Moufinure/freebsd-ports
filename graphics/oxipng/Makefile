@@ -1,7 +1,6 @@
 PORTNAME=	oxipng
 DISTVERSIONPREFIX=	v
-DISTVERSION=	9.1.4
-PORTREVISION=	1
+DISTVERSION=	9.1.5 # apply ${FILESDIR}/patch-man before generating cargo-crates list for missing deps
 CATEGORIES=	graphics
 
 MAINTAINER=	eduardo@FreeBSD.org
