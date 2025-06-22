@@ -45,13 +45,15 @@ SUB_LIST=		OPSYS=${OPSYS} OSREL=${OSREL}
 
 WRKSRC=			${WRKDIR}/VirtualBox-${DISTVERSION}
 
-OPTIONS_DEFINE=		DEBUG VIMAGE
+OPTIONS_DEFINE=		DEBUG INVARIANTS VIMAGE
 OPTIONS_DEFINE_i386=	PAE
 OPTIONS_DEFAULT=	VIMAGE
 OPTIONS_SUB=		yes
 DEBUG_DESC=		Debug symbols, additional logs and assertions
+INVARIANTS_DESC=	Use if kernel is compiled with INVARIANTS option
 PAE_DESC=		Build kernel modules for PAE-kernels
 VIMAGE_DESC=		VIMAGE virtual networking support
+INVARIANTS_CFLAGS=	-DINVARIANTS
 
 .include <bsd.port.options.mk>
 
@@ -99,7 +101,7 @@ post-patch:
 .if ${PORT_OPTIONS:MPAE}
 	@${ECHO_CMD} 'VBOX_FREEBSD = -DPAE' >> ${WRKSRC}/LocalConfig.kmk
 .endif
-	@${REINPLACE_CMD} -e 's|/usr/local|${LOCALBASE}|g' \
+	@${REINPLACE_CMD} -e 's|/usr/local|${LOCALBASE}|g; s|which \$$\*|which \$$1|g' \
 	    ${WRKSRC}/Config.kmk ${WRKSRC}/configure
 	@${REINPLACE_CMD} \
 	    -e 's|\$$KBUILDDIR_BIN/kmk_sed|${LOCALBASE}/bin/kmk_sed|g' \

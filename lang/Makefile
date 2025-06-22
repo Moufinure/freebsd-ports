@@ -83,7 +83,6 @@
     SUBDIR += fpc-devel-source
     SUBDIR += fpc-docs
     SUBDIR += fpc-source
-    SUBDIR += frawk
     SUBDIR += fsharp
     SUBDIR += fth
     SUBDIR += gambit-c
@@ -103,9 +102,9 @@
     SUBDIR += gcc6-aux
     SUBDIR += gforth
     SUBDIR += ghc
-    SUBDIR += ghc810
     SUBDIR += ghc92
     SUBDIR += ghc94
+    SUBDIR += ghc96
     SUBDIR += gir-to-d
     SUBDIR += gjs
     SUBDIR += gleam
@@ -165,7 +164,6 @@
     SUBDIR += kawa
     SUBDIR += kf5-kross
     SUBDIR += kotlin
-    SUBDIR += kross-interpreters
     SUBDIR += kturtle
     SUBDIR += lafontaine
     SUBDIR += lci
@@ -271,7 +269,6 @@
     SUBDIR += pbasic
     SUBDIR += pcc
     SUBDIR += perl5-devel
-    SUBDIR += perl5.36
     SUBDIR += perl5.38
     SUBDIR += perl5.40
     SUBDIR += petite-chez
@@ -375,6 +372,7 @@
     SUBDIR += squeak
     SUBDIR += squirrel
     SUBDIR += starlark-rust
+    SUBDIR += swift510
     SUBDIR += swipl
     SUBDIR += tauthon
     SUBDIR += tcbasic
