@@ -1,5 +1,5 @@
-TIMESTAMP = 1728638709
-SHA256 (go/net_nats-nsc/nsc-v2.10.0/v2.10.0.mod) = 784cb5d3ed67657ae8bc71f57a62f483993ac74a1a1a8bf24040cd915b473398
-SIZE (go/net_nats-nsc/nsc-v2.10.0/v2.10.0.mod) = 2169
-SHA256 (go/net_nats-nsc/nsc-v2.10.0/v2.10.0.zip) = 2ea382dc50b4f6481fed3cfac549a6d8e46c766af2ab8d1468c4cf895bbc1b7e
-SIZE (go/net_nats-nsc/nsc-v2.10.0/v2.10.0.zip) = 469334
+TIMESTAMP = 1797841375
+SHA256 (go/net_nats-nsc/nsc-v2.16.0/v2.16.0.mod) = 264fd48faa1a9477e66aacc67e3b92325ed196665df077727fe18f8978d93e89
+SIZE (go/net_nats-nsc/nsc-v2.16.0/v2.16.0.mod) = 2333
+SHA256 (go/net_nats-nsc/nsc-v2.16.0/v2.16.0.zip) = d6337d51ddac536b425535dbf037e7f3279fcdfdded9968bde2b6fe266fb1c08
+SIZE (go/net_nats-nsc/nsc-v2.16.0/v2.16.0.zip) = 677204

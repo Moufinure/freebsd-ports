@@ -13,9 +13,8 @@ WWW=		https://metacpan.org/release/TCAINE/POE-Component-RRDTool-0.18
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	rrdtool:databases/rrdtool \
-		p5-POE>=0:devel/p5-POE
+BUILD_RUN_DEPENDS=	p5-POE>=0:devel/p5-POE \
+			rrdtool:databases/rrdtool
 
 USES=		perl5
 USE_PERL5=	configure
@@ -24,4 +23,10 @@ CONFIGURE_ARGS=	</dev/null
 post-patch:
 	@${REINPLACE_CMD} -e 's|($$maj, $$min, $$sub)|&; &|' ${WRKSRC}/Makefile.PL
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+.if ${PERL_LEVEL} >= 504200
+EXTRA_PATCHES=	${PATCHDIR}/extrapatch-Makefile.PL
+.endif
+
+.include <bsd.port.post.mk>

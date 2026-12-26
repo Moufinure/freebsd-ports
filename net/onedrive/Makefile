@@ -1,19 +1,23 @@
 PORTNAME=	onedrive
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.5.6
+DISTVERSION=	2.5.12
+PORTREVISION=	1
 CATEGORIES=	net
 
-MAINTAINER=	hiroo.ono+freebsd@gmail.com
+MAINTAINER=	hiroo@FreeBSD.org
 COMMENT=	OneDrive Free client
 WWW=		https://github.com/abraunegg/onedrive
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	ldc2:lang/ldc
-LIB_DEPENDS=	libcurl.so:ftp/curl \
-		libinotify.so:devel/libinotify
+LIB_DEPENDS=	libcurl.so:ftp/curl
 RUN_DEPENDS=	${LOCALBASE}/sbin/logrotate:sysutils/logrotate
+
+.if !exists(/usr/include/sys/inotify.h)
+LIB_DEPENDS+=	libinotify.so:devel/libinotify
+.endif
 
 USES=		autoreconf gmake pkgconfig sqlite
 USE_GITHUB=	yes

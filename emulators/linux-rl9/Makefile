@@ -1,6 +1,5 @@
 PORTNAME=	linux-rl9
 PORTVERSION=	${LINUX_DIST_VER}
-PORTREVISION=	11
 CATEGORIES=	emulators linux
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -8,6 +7,8 @@ COMMENT=	Meta-port for all things Rocky Linux ${LINUX_DIST_VER}
 WWW=		https://rockylinux.org
 
 LICENSE=	BSD2CLAUSE
+
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 
 USES=		linux:rl9 metaport
 USE_LINUX=	alsalib alsa-lib-devel alsa-plugins-oss alsa-plugins-pulseaudio \

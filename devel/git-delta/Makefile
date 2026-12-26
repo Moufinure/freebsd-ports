@@ -1,6 +1,5 @@
 PORTNAME=	delta
-DISTVERSION=	0.18.2
-PORTREVISION=	6
+DISTVERSION=	0.25.0
 CATEGORIES=	devel
 PKGNAMEPREFIX=	git-
 
@@ -12,7 +11,6 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libonig.so:devel/oniguruma
-RUN_DEPENDS=	git:devel/git
 
 USES=		cargo cpe
 CPE_VENDOR=	${PORTNAME}_project

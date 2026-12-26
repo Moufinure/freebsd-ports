@@ -1,6 +1,6 @@
 PORTNAME=	silq
-PORTVERSION=	20230412
-PORTREVISION=	1
+PORTVERSION=	20250624
+PORTREVISION=	3
 CATEGORIES=	lang math science
 DIST_SUBDIR=	silq
 
@@ -11,16 +11,16 @@ WWW=		https://silq.ethz.ch/
 LICENSE=	BSL
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS=	amd64 powerpc64le powerpc64
 ONLY_FOR_ARCHS_REASON=	unknown status of the D language compiler (lang/ldc) on ${ARCH}
 
 BUILD_DEPENDS=	ldmd2:lang/ldc
 
 USE_GITHUB=	yes
 
-GH_TUPLE=	eth-sri:silq:e9750cb \
-		tgehr:ast:072796e:ast/ast \
-		tgehr:util:a4532a4:util/util
+GH_TUPLE=	eth-sri:silq:92a6f80 \
+		tgehr:ast:3b355c8:ast/ast \
+		tgehr:util:68629c1:util/util
 
 OPTIONS_DEFINE=	EXAMPLES
 

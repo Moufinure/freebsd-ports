@@ -1,9 +1,11 @@
-@sample(root,wheel,064) etc/overlord.yml.sample
+@sample(root,wheel,0640) etc/overlord.yml.sample
 @dir /var/log/overlord
 libexec/overlord/safe-exc.sh
 libexec/overlord/vm-install-from-appjail-image.sh
 libexec/overlord/vm-install-from-components.sh
+libexec/overlord/vm-install-from-pkgbase.sh
 libexec/overlord/vm-start.sh
+libexec/overlord/create.py
 share/man/man1/overlord.1.gz
 share/man/man5/overlord-spec.5.gz
 %%DATADIR%%/overlord.ini
@@ -27,6 +29,8 @@ bin/overlord
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/director%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/environment%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/environment%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/overlord/__pycache__/error%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/overlord/__pycache__/error%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/etcd%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/etcd%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/__pycache__/exceptions%%PYTHON_TAG%%.opt-1.pyc
@@ -81,6 +85,8 @@ bin/overlord
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/serve%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/spec%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/spec%%PYTHON_TAG%%.pyc
+%%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/template%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/template%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/token%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/token%%PYTHON_TAG%%.pyc
 %%PYTHON_SITELIBDIR%%/overlord/commands/__pycache__/watch%%PYTHON_TAG%%.opt-1.pyc
@@ -94,6 +100,7 @@ bin/overlord
 %%PYTHON_SITELIBDIR%%/overlord/commands/poll.py
 %%PYTHON_SITELIBDIR%%/overlord/commands/serve.py
 %%PYTHON_SITELIBDIR%%/overlord/commands/spec.py
+%%PYTHON_SITELIBDIR%%/overlord/commands/template.py
 %%PYTHON_SITELIBDIR%%/overlord/commands/token.py
 %%PYTHON_SITELIBDIR%%/overlord/commands/watch.py
 %%PYTHON_SITELIBDIR%%/overlord/config.py
@@ -101,6 +108,7 @@ bin/overlord
 %%PYTHON_SITELIBDIR%%/overlord/default.py
 %%PYTHON_SITELIBDIR%%/overlord/director.py
 %%PYTHON_SITELIBDIR%%/overlord/environment.py
+%%PYTHON_SITELIBDIR%%/overlord/error.py
 %%PYTHON_SITELIBDIR%%/overlord/etcd.py
 %%PYTHON_SITELIBDIR%%/overlord/exceptions.py
 %%PYTHON_SITELIBDIR%%/overlord/jail.py
@@ -131,3 +139,5 @@ bin/overlord
 %%PYTHON_SITELIBDIR%%/overlord/util.py
 %%PYTHON_SITELIBDIR%%/overlord/version.py
 %%PYTHON_SITELIBDIR%%/overlord/vm.py
+%%DATADIR%%/files/pkgbase/base.conf
+%%DATADIR%%/files/pkgbase/ports.conf

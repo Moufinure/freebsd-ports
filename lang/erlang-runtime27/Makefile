@@ -1,7 +1,6 @@
 PORTNAME=	erlang
 DISTVERSIONPREFIX=	OTP-
-DISTVERSION=	27.3.4
-PORTREVISION=	1
+DISTVERSION=	27.3.4.21
 CATEGORIES=	lang parallel java
 PKGNAMESUFFIX=	-runtime${PORTVERSION:C/\..*//}
 DIST_SUBDIR=	erlang
@@ -14,15 +13,16 @@ LICENSE=	APACHE20
 
 USES=		compiler cpe gmake ncurses perl5
 CPE_VENDOR=	erlang
-CPE_PRODUCT=	erlang/otp
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	nodefault
 GH_ACCOUNT=	erlang:otp,corba
 GH_PROJECT=	otp:otp corba:corba
-GH_TAGNAME=	5.2.1:corba
+GH_TAGNAME=	5.2.2:corba
 USE_PERL5=	build
 
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--enable-dirty-schedulers \
+CONFIGURE_ARGS=	--enable-deterministic-build \
+		--enable-dirty-schedulers \
 		--enable-kernel-poll \
 		--enable-smp-support \
 		--enable-threads
@@ -95,7 +95,7 @@ CFLAGS+=	-DMAP_NORESERVE=0
 .endif
 
 .if ${ARCH} == i386
-MAKE_ARGS+=	ARCH=x86
+MAKE_ARGS+=		ARCH=x86
 CONFIGURE_ARGS+=	--disable-year2038
 .endif
 

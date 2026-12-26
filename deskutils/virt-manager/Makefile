@@ -1,5 +1,5 @@
 PORTNAME=	virt-manager
-PORTVERSION=	5.0.0
+PORTVERSION=	5.1.0
 CATEGORIES=	deskutils net-mgmt
 MASTER_SITES=	https://releases.pagure.org/${PORTNAME}/
 
@@ -11,7 +11,7 @@ LICENSE=	LGPL3
 
 BUILD_DEPENDS=	rst2man:textproc/py-docutils@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dbus>=0.83.2:devel/py-dbus@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}libxml2>=2.7.8:textproc/py-libxml2@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}libxml2-python>=2.7.8:textproc/libxml2-python@${PY_FLAVOR} \
 		vte3>=0:x11-toolkits/vte3 \
 		${PYTHON_PKGNAMEPREFIX}ipaddr>=0:devel/py-ipaddr@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}libvirt>=0:devel/py-libvirt@${PY_FLAVOR} \
@@ -22,11 +22,13 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dbus>=0.83.2:devel/py-dbus@${PY_FLAVOR} \
 		spice-gtk>=0.26:deskutils/spice-gtk \
 		ssh-askpass:security/openssh-askpass
 
-USES=		desktop-file-utils gettext gnome meson tar:xz python
+USES=		cpe desktop-file-utils gettext gnome meson tar:xz python
 USE_GNOME=	gtksourceview4 introspection:run intltool librsvg2 pygobject3
 GLIB_SCHEMAS=	org.virt-manager.virt-manager.gschema.xml
 
-CONFIGURE_ARGS=	-Dtests=disabled
+CPE_VENDOR=	redhat
+
+MESON_ARGS=	-Dtests=disabled
 
 NO_ARCH=	yes
 

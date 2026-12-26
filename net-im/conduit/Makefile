@@ -1,6 +1,6 @@
 PORTNAME=	conduit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.4
+DISTVERSION=	0.10.18
 PORTREVISION=	1
 CATEGORIES=	net-im
 PKGNAMEPREFIX=	matrix-
@@ -18,22 +18,19 @@ BUILD_DEPENDS=	${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/libclang.so:devel/llvm${LLVM
 LIB_DEPENDS=	librocksdb.so:databases/rocksdb
 RUN_DEPENDS=	${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 
-USES=		cargo gmake
+USES=		cargo cpe gmake
 USE_RC_SUBR=	${PORTNAME}
 USERS=		${PORTNAME}
 GROUPS=		${USERS}
-SUBS=		DBDIR=${DBDIR} \
-		USERS=${USERS} \
-		GROUPS=${GROUPS} \
+SUBS=		DBDIR=${DBDIR} USERS=${USERS} GROUPS=${GROUPS} \
 		PORTNAME=${PORTNAME}
 PLIST_SUB=	${SUBS}
 SUB_LIST=	${SUBS}
-SUB_FILES=	pkg-message pkg-install
+SUB_FILES=	pkg-install pkg-message
 DBDIR=		/var/db/${PORTNAME}
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	famedly
-GL_TAGNAME=	18a83ea292dc6f56450cf5eefac16b7a12a77494
 
 .include <bsd.port.pre.mk>
 

@@ -1,6 +1,6 @@
 PORTNAME=	scc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.5.0
+DISTVERSION=	4.1.0
 PORTREVISION=	4
 CATEGORIES=	devel
 
@@ -12,7 +12,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules
-GO_MODULE=	github.com/boyter/scc/v3
+GO_MODULE=	github.com/boyter/scc/v4
 
 PLIST_FILES=	bin/scc
 

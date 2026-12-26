@@ -1,29 +1,27 @@
 PORTNAME=	ipcalc
-PORTVERSION=	1.0.3
-PORTREVISION=	1
+DISTVERSION=	1.2.1
 CATEGORIES=	net-mgmt
+MASTER_SITES=	https://gitlab.com/${PORTNAME}/${PORTNAME}/-/releases/${DISTVERSION}/downloads/
 PKGNAMEPREFIX=	gnu-
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Modern network address calculation tool for IPv4 and IPv6
 WWW=		https://gitlab.com/ipcalc/ipcalc/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		localbase meson pkgconfig
-USE_GITLAB=	yes
-GL_ACCOUNT=	ipcalc
-GL_TAGNAME=	c341e55be386649c0a5347eefeae410753c4e753
+USES=		localbase meson pkgconfig tar:xz
 MESON_ARGS=	-Duse_geoip=disabled
 
 CONFLICTS_INSTALL=	ipcalc
 
-OPTIONS_DEFINE=	DOCS MAXMINDDB
-OPTIONS_SUB=	yes
-MAXMINDDB_DESC=	Enable GeoIP1 + GeoIP2 Support
+OPTIONS_DEFINE=		MANPAGES MAXMINDDB
+OPTIONS_DEFAULT=	MANPAGES
+OPTIONS_SUB=		yes
+MAXMINDDB_DESC=		Enable GeoIP1 + GeoIP2 Support
 
-DOCS_BUILD_DEPENDS=		ronn:textproc/rubygem-ronn
+MANPAGES_BUILD_DEPENDS=		ronn:textproc/rubygem-ronn
 MAXMINDDB_LIB_DEPENDS=		libmaxminddb.so:net/libmaxminddb
 MAXMINDDB_MESON_ENABLED=	use_maxminddb
 MAXMINDDB_SUB_FILES=		pkg-message

@@ -1,9 +1,10 @@
 PORTNAME=	jgmenu
 DISTVERSIONPREFIX=	v
 DISTVERSION=	4.4.1
+PORTREVISION=	1
 CATEGORIES=	x11
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Simple X11 menu
 WWW=		https://jgmenu.github.io/
 

@@ -9,16 +9,16 @@ LIB_DEPENDS=	libassuan.so:security/libassuan \
 		libgcrypt.so:security/libgcrypt \
 		libsecret-1.so:security/libsecret \
 		libgpgme.so:security/gpgme \
-		libgpgmepp.so:security/gpgme-cpp \
+		libgpgmepp.so:security/gpgmepp \
 		libqca-qt6.so:devel/qca@qt6
 
-USES=		cmake gettext-tools gl kde:6 pkgconfig qt:6 tar:xz xorg
-USE_GL=		gl opengl
+USES=		cmake gettext gl kde:6 pkgconfig qt:6 tar:xz xorg
+USE_GL=		opengl
 USE_KDE=	colorscheme config coreaddons crash dbusaddons i18n \
 		notifications widgetsaddons windowsystem \
-		ecm:build doctools:build
-USE_QT=		base
+		doctools:build ecm:build
+USE_QT=		base \
+		declarative:build
 USE_XORG=	x11
 
-KDE_FRAMEWORKS_VERSION=	6.14.1
 .include <bsd.port.mk>

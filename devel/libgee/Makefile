@@ -1,10 +1,11 @@
 PORTNAME=	libgee
 PORTVERSION=	0.20.8
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
 
-MAINTAINER=	kwm@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	GObject collection library
 WWW=		https://gitlab.gnome.org/GNOME/libgee
 

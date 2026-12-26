@@ -1,11 +1,11 @@
 PORTNAME=	httpdirfs
-DISTVERSION=	1.2.7
-PORTREVISION=	2
+DISTVERSION=	1.3.3
+PORTREVISION=	1
 CATEGORIES=	filesystems
 PKGNAMEPREFIX=	fusefs-
 
-MAINTAINER=	alster@vinterdalen.se
-COMMENT=	FUSE filesystem to mount HTTP directory listings, with a permanent cache
+MAINTAINER=	alven@FreeBSD.org
+COMMENT=	FUSE filesystem to mount HTTP directory listings, with permanent cache
 WWW=		https://github.com/fangfufu/httpdirfs/
 
 LICENSE=	GPL3OPENSSL
@@ -16,19 +16,17 @@ LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libexpat.so:textproc/expat2 \
 		libgumbo.so:devel/gumbo \
-		libuuid.so:misc/e2fsprogs-libuuid
+		libuuid.so:misc/libuuid
 
 USES=		fuse:3 meson pkgconfig ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	fangfufu
 
-PLIST_FILES=	bin/httpdirfs
-PORTDOCS=	README.md
-
 OPTIONS_DEFINE=	DOCS
+OPTIONS_SUB=	yes
 
 post-install-DOCS-on:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}/
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC} && ${INSTALL_DATA} *.md ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>

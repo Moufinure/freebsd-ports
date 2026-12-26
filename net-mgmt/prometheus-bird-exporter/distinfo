@@ -1,5 +1,5 @@
-TIMESTAMP = 1740738528
-SHA256 (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-1.4.3_GH0/go.mod) = a1cb316ad9848531d1179c0f29927d738c21aa87f81505386326927319b1b391
-SIZE (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-1.4.3_GH0/go.mod) = 979
-SHA256 (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-1.4.3_GH0/czerwonk-bird_exporter-1.4.3_GH0.tar.gz) = 75bf25dc979f2bbc4dd95e31b25a9b2defd43d2ee5d9e790ef7e70c355443243
-SIZE (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-1.4.3_GH0/czerwonk-bird_exporter-1.4.3_GH0.tar.gz) = 109110
+TIMESTAMP = 1798198050
+SHA256 (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-v1.7.3_GH0/go.mod) = 93b6b7eb375b4456731757ddc62c411a88cfc64920861fe710362532c8bd5374
+SIZE (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-v1.7.3_GH0/go.mod) = 1332
+SHA256 (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-v1.7.3_GH0/czerwonk-bird_exporter-v1.7.3_GH0.tar.gz) = 81f5fc09c3d57f1c4bd37e750e29be3a88057eaca8af4ffce33c79fd63f57b86
+SIZE (go/net-mgmt_prometheus-bird-exporter/czerwonk-bird_exporter-v1.7.3_GH0/czerwonk-bird_exporter-v1.7.3_GH0.tar.gz) = 1519333

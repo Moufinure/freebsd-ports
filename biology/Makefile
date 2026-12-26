@@ -3,13 +3,13 @@
     SUBDIR += R-cran-Biobase
     SUBDIR += R-cran-BiocGenerics
     SUBDIR += R-cran-BiocManager
+    SUBDIR += TrimGalore
     SUBDIR += abyss
     SUBDIR += ad2vcf
     SUBDIR += andi
     SUBDIR += artemis
     SUBDIR += atac-seq
     SUBDIR += augustus
-    SUBDIR += avida
     SUBDIR += babel
     SUBDIR += bamtools
     SUBDIR += bamutil
@@ -43,7 +43,6 @@
     SUBDIR += coverm
     SUBDIR += cufflinks
     SUBDIR += cytoscape
-    SUBDIR += ddocent
     SUBDIR += diamond
     SUBDIR += dsr-pdb
     SUBDIR += edlib
@@ -77,7 +76,6 @@
     SUBDIR += gffread
     SUBDIR += gkl
     SUBDIR += gmap
-    SUBDIR += gperiodic
     SUBDIR += graphlan
     SUBDIR += groopm
     SUBDIR += haplohseq
@@ -143,7 +141,6 @@
     SUBDIR += p5-Bio-Variation
     SUBDIR += p5-BioPerl
     SUBDIR += p5-BioPerl-Run
-    SUBDIR += p5-TrimGalore
     SUBDIR += p5-transdecoder
     SUBDIR += paml
     SUBDIR += pbbam
@@ -183,14 +180,11 @@
     SUBDIR += py-libnuml
     SUBDIR += py-libsedml
     SUBDIR += py-loompy
-    SUBDIR += py-macs2
     SUBDIR += py-macs3
     SUBDIR += py-mrcfile
     SUBDIR += py-multiqc
     SUBDIR += py-newick
     SUBDIR += py-ont-fast5-api
-    SUBDIR += py-orange3-bioinformatics
-    SUBDIR += py-orange3-single-cell
     SUBDIR += py-pandas-charm
     SUBDIR += py-py2bit
     SUBDIR += py-pybigwig
@@ -230,7 +224,6 @@
     SUBDIR += sigviewer
     SUBDIR += slclust
     SUBDIR += smithwaterman
-    SUBDIR += snpeff
     SUBDIR += spoa
     SUBDIR += sra-tools
     SUBDIR += stacks

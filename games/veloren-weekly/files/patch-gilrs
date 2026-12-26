@@ -23,159 +23,94 @@ error[E0432]: unresolved imports `nix::sys::epoll`, `nix::sys::eventfd`
    |                |      help: a similar name exists in the module: `event`
    |                no `epoll` in `sys`
 
---- Cargo.lock.orig	2025-06-11 22:40:37 UTC
+--- Cargo.lock.orig	2026-10-06 22:56:53 UTC
 +++ Cargo.lock
-@@ -518,7 +518,7 @@ dependencies = [
-  "bitflags 2.9.0",
-  "cexpr",
-  "clang-sys",
-- "itertools 0.10.5",
-+ "itertools 0.13.0",
-  "proc-macro2 1.0.95",
-  "quote 1.0.40",
-  "regex",
-@@ -734,7 +734,7 @@ dependencies = [
-  "cap-primitives",
-  "cap-std",
-  "io-lifetimes",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -763,7 +763,7 @@ dependencies = [
-  "maybe-owned",
-  "rustix 1.0.7",
-  "rustix-linux-procfs",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
-  "winx",
- ]
- 
-@@ -1650,7 +1650,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e16e44ab292b1dddfdaf7be62cfd8877df52f2f3fde5858d95bab606be259f20"
- dependencies = [
-  "bitflags 2.9.0",
-- "libloading 0.7.4",
-+ "libloading 0.8.6",
-  "winapi",
- ]
- 
-@@ -1876,7 +1876,7 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "330c60081dcc4c72131f8eb70510f1ac07223e5d4163db481a04a0befcffa412"
- dependencies = [
-- "libloading 0.7.4",
-+ "libloading 0.8.6",
- ]
- 
- [[package]]
-@@ -2100,7 +2100,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "976dd42dc7e85965fe702eb8164f21f450704bdde31faefd6471dba214cb594e"
- dependencies = [
+@@ -1432,7 +1432,7 @@ dependencies = [
+  "jni 0.22.4",
+  "js-sys",
   "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -2194,7 +2194,7 @@ checksum = "0ce92ff622d6dadf7349484f42c93271a0d49b7cc4d466a936405bacbe10aa78"
- dependencies = [
-  "cfg-if 1.0.0",
-  "rustix 1.0.7",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -2407,7 +2407,7 @@ checksum = "94e7099f6313ecacbe1256e8ff9d617b75d1bcb16a6fddef94866d225a01a14a"
- dependencies = [
-  "io-lifetimes",
-  "rustix 1.0.7",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -2622,9 +2622,9 @@ dependencies = [
+- "mach2",
++ "mach2 0.6.0",
+  "ndk",
+  "ndk-context",
+  "num-derive",
+@@ -3047,9 +3047,9 @@ dependencies = [
  
  [[package]]
  name = "gilrs"
--version = "0.11.0"
+-version = "0.11.2"
 +version = "0.10.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bbb2c998745a3c1ac90f64f4f7b3a54219fd3612d7705e7798212935641ed18f"
+-checksum = "902fb00d3f6398e635be22e5c837b303c501835cca7ac11a47bba138f7aafdd8"
 +checksum = "62fd19844d0eb919aca41d3e4ea0e0b6bf60e1e827558b101c269015b8f5f27a"
  dependencies = [
   "fnv",
   "gilrs-core",
-@@ -2636,24 +2636,23 @@ dependencies = [
+@@ -3061,24 +3061,23 @@ dependencies = [
  
  [[package]]
  name = "gilrs-core"
--version = "0.6.4"
+-version = "0.6.8"
 +version = "0.5.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a6d95ae10ce5aa99543a28cf74e41c11f3b9e3c14f0452bbde46024753cd683e"
+-checksum = "dc7f0ce6237abcc0523f2a5502b1e3fe5802daaae47ac14e166fe49551301ea9"
 +checksum = "5ccc99e9b8d63ffcaa334c4babfa31f46e156618a11f63efb6e8e6bcb37b830d"
  dependencies = [
-- "core-foundation 0.10.0",
-- "inotify 0.11.0",
+- "inotify",
 + "core-foundation 0.9.4",
-  "io-kit-sys",
++ "io-kit-sys",
   "js-sys",
   "libc",
   "libudev-sys",
   "log",
-- "nix 0.29.0",
+- "nix 0.31.3",
+- "objc2-core-foundation",
+- "objc2-io-kit",
 + "nix 0.26.4",
   "serde",
   "uuid",
   "vec_map",
   "wasm-bindgen",
   "web-sys",
-- "windows 0.61.1",
-+ "windows 0.48.0",
+- "windows 0.62.2",
++ "windows 0.51.1",
  ]
  
  [[package]]
-@@ -3534,14 +3533,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2285ddfe3054097ef4b2fe909ef8c3bcd1ea52a8f0d274416caebeef39f04a65"
- dependencies = [
-  "io-lifetimes",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
+@@ -3917,6 +3916,16 @@ dependencies = [
+  "windows-sys 0.60.2",
  ]
  
- [[package]]
- name = "io-kit-sys"
--version = "0.4.1"
++[[package]]
++name = "io-kit-sys"
 +version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "617ee6cf8e3f66f3b4ea67a4058564628cde41901316e19f559e14c7c72c5e7b"
++source = "registry+https://github.com/rust-lang/crates.io-index"
 +checksum = "9b2d4429acc1deff0fbdece0325b4997bdb02b2c245ab7023fd5deca0f6348de"
- dependencies = [
-  "core-foundation-sys",
-  "mach2",
-@@ -3588,7 +3587,7 @@ checksum = "e04d7f318608d35d4b61ddd75cbdaee86b023ebe2bd5a66ee0915f0bf93095a9"
- dependencies = [
-  "hermit-abi 0.5.0",
-  "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
++dependencies = [
++ "core-foundation-sys",
++ "mach2 0.4.3",
++]
++
+ [[package]]
+ name = "io-lifetimes"
+ version = "2.0.4"
+@@ -4477,6 +4486,15 @@ dependencies = [
+  "windows-sys 0.61.2",
  ]
  
++[[package]]
++name = "mach2"
++version = "0.4.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d640282b302c0bb0a2a8e0233ead9035e3bed871f0b7e81fe4a1ec829765db44"
++dependencies = [
++ "libc",
++]
++
  [[package]]
-@@ -3852,7 +3851,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fc2f4eb4bc735547cfed7c0a4922cbd04a4655978c09b54f1f7b228750664c34"
- dependencies = [
-  "cfg-if 1.0.0",
-- "windows-targets 0.48.5",
-+ "windows-targets 0.52.6",
- ]
- 
- [[package]]
-@@ -4364,6 +4363,17 @@ dependencies = [
+ name = "mach2"
+ version = "0.6.0"
+@@ -4849,6 +4867,17 @@ dependencies = [
   "memoffset 0.6.5",
  ]
  
@@ -186,175 +121,100 @@ error[E0432]: unresolved imports `nix::sys::epoll`, `nix::sys::eventfd`
 +checksum = "598beaf3cc6fdd9a5dfb1630c2800c7acd31df7aaf0f565796fba2b53ca1af1b"
 +dependencies = [
 + "bitflags 1.3.2",
-+ "cfg-if 1.0.0",
++ "cfg-if 1.0.5",
 + "libc",
 +]
 +
  [[package]]
  name = "nix"
  version = "0.29.0"
-@@ -5594,7 +5604,7 @@ dependencies = [
+@@ -5405,17 +5434,6 @@ dependencies = [
+  "objc2-core-foundation",
+ ]
+ 
+-[[package]]
+-name = "objc2-io-kit"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "33fafba39597d6dc1fb709123dfa8289d39406734be322956a69f0931c73bb15"
+-dependencies = [
+- "bitflags 2.13.2",
+- "libc",
+- "objc2-core-foundation",
+-]
+-
+ [[package]]
+ name = "objc2-io-surface"
+ version = "0.3.2"
+@@ -8061,7 +8079,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.4.3",
++ "getrandom 0.3.4",
   "once_cell",
-  "socket2",
-  "tracing",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -6082,7 +6092,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys 0.4.15",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -6095,7 +6105,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys 0.9.4",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -6170,7 +6180,7 @@ dependencies = [
-  "security-framework",
-  "security-framework-sys",
-  "webpki-root-certs",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -6829,7 +6839,7 @@ dependencies = [
-  "cfg-if 1.0.0",
-  "libc",
-  "psm",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -7047,7 +7057,7 @@ dependencies = [
-  "fd-lock",
-  "io-lifetimes",
-  "rustix 0.38.44",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
-  "winx",
- ]
- 
-@@ -7090,7 +7100,7 @@ dependencies = [
-  "getrandom 0.3.2",
-  "once_cell",
-  "rustix 1.0.7",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -7494,7 +7504,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "69fff37da548239c3bf9e64a12193d261e8b22b660991c6fd2df057c168f435f"
+  "rustix 1.1.5",
+  "windows-sys 0.61.2",
+@@ -8590,7 +8608,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ab27f167b093214c68413a2e0bcd318f0591af475597405ff68138ba0a433379"
  dependencies = [
   "cc",
-- "windows-targets 0.48.5",
-+ "windows-targets 0.52.6",
+- "windows-targets 0.52.6",
++ "windows-targets 0.48.5",
  ]
  
  [[package]]
-@@ -9124,7 +9134,7 @@ dependencies = [
-  "js-sys",
-  "khronos-egl",
-  "libc",
-- "libloading 0.7.4",
-+ "libloading 0.8.6",
-  "log",
-  "metal",
-  "naga",
-@@ -9247,7 +9257,7 @@ version = "0.1.9"
+@@ -8636,7 +8654,7 @@ version = "1.6.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
+ checksum = "97fee6b57c6a41524a810daee9286c02d7752c4253064d0b05472833a438f675"
  dependencies = [
-- "windows-sys 0.48.0",
-+ "windows-sys 0.59.0",
+- "cfg-if 1.0.5",
++ "cfg-if 0.1.10",
+  "rand 0.8.8",
+  "static_assertions",
+ ]
+@@ -9699,7 +9717,7 @@ dependencies = [
+  "ittapi",
+  "libc",
+  "log",
+- "mach2",
++ "mach2 0.6.0",
+  "memfd",
+  "object 0.40.0",
+  "once_cell",
+@@ -10611,6 +10629,16 @@ dependencies = [
+  "thiserror 2.0.21",
  ]
  
++[[package]]
++name = "windows"
++version = "0.51.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca229916c5ee38c2f2bc1e9d8f04df975b4bd93f9955dc69fabb5d91270045c9"
++dependencies = [
++ "windows-core 0.51.1",
++ "windows-targets 0.48.5",
++]
++
  [[package]]
-@@ -9336,28 +9346,6 @@ dependencies = [
-  "windows-targets 0.52.6",
+ name = "windows"
+ version = "0.58.0"
+@@ -10642,6 +10670,15 @@ dependencies = [
+  "windows-core 0.62.2",
  ]
  
--[[package]]
--name = "windows"
--version = "0.61.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5ee8f3d025738cb02bad7868bbb5f8a6327501e870bf51f1b455b0a2454a419"
--dependencies = [
-- "windows-collections",
-- "windows-core 0.61.0",
-- "windows-future",
-- "windows-link",
-- "windows-numerics",
--]
--
--[[package]]
--name = "windows-collections"
--version = "0.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3beeceb5e5cfd9eb1d76b381630e82c4241ccd0d27f1a39ed41b2760b255c5e8"
--dependencies = [
-- "windows-core 0.61.0",
--]
--
++[[package]]
++name = "windows-core"
++version = "0.51.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f1f8cf84f35d2db49a46868f947758c7a1138116f7fac3bc844f43ade1292e64"
++dependencies = [
++ "windows-targets 0.48.5",
++]
++
  [[package]]
  name = "windows-core"
- version = "0.51.1"
-@@ -9403,16 +9391,6 @@ dependencies = [
-  "windows-strings 0.4.0",
- ]
- 
--[[package]]
--name = "windows-future"
--version = "0.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7a1d6bbefcb7b60acd19828e1bc965da6fcf18a7e39490c5f8be71e54a19ba32"
--dependencies = [
-- "windows-core 0.61.0",
-- "windows-link",
--]
--
- [[package]]
- name = "windows-implement"
  version = "0.58.0"
-@@ -9463,16 +9441,6 @@ version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "76840935b766e1b0a05c0066835fb9ec80071d4c09a16f6bd5f7e655e3c14c38"
- 
--[[package]]
--name = "windows-numerics"
--version = "0.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9150af68066c4c5c07ddc0ce30421554771e528bde427614c61038bc2c92c2b1"
--dependencies = [
-- "windows-core 0.61.0",
-- "windows-link",
--]
--
- [[package]]
- name = "windows-result"
- version = "0.1.2"
-@@ -9829,7 +9797,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3f3fd376f71958b862e7afb20cfe5a22830e1963462f3a17f49d82a6c1d1f42d"
- dependencies = [
-  "bitflags 2.9.0",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
 --- cargo-crates/gilrs-0.10.2/examples/ev.rs.orig	1970-01-01 00:00:00 UTC
 +++ cargo-crates/gilrs-0.10.2/examples/ev.rs
 @@ -9,6 +9,8 @@ use std::process;

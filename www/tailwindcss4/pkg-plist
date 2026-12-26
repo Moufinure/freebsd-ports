@@ -1,0 +1,9 @@
+bin/tailwind
+bin/tailwindcss
+lib/tailwindcss4/native/lightningcss.LICENSE
+lib/tailwindcss4/native/lightningcss.node
+lib/tailwindcss4/native/oxide.LICENSE
+lib/tailwindcss4/native/oxide.node
+lib/tailwindcss4/native/watcher.LICENSE
+lib/tailwindcss4/native/watcher.node
+lib/tailwindcss4/tailwindcss.mjs

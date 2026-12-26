@@ -1,13 +1,13 @@
 PORTNAME=	raptor2
 DISTVERSION=	2.0.16
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	textproc
 MASTER_SITES=	https://download.librdf.org/source/
 
 PATCH_SITES=	https://github.com/dajobe/raptor/commit/
 PATCHFILES=	4dbc4c1da2a033c497d84a1291c46f416a9cac51.patch:-p1
 
-MAINTAINER=	kde@FreeBSD.org
+MAINTAINER=	office@FreeBSD.org
 COMMENT=	RDF Parser Toolkit for Redland
 WWW=		https://librdf.org/raptor/
 
@@ -22,9 +22,12 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 
 CONFLICTS=	raptor-1.4.1[0-9]* raptor-1.4.21
 
-USES=		gnome libtool:keepla localbase pathfix pkgconfig
+USES=		cpe gnome libtool:keepla localbase pathfix pkgconfig
 USE_GNOME=	libxml2 libxslt
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	librdf
+CPE_PRODUCT=	raptor_rdf_syntax_library
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

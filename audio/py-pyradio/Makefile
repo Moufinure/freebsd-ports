@@ -1,5 +1,5 @@
 PORTNAME=	pyradio
-DISTVERSION=	0.9.3.11.15
+DISTVERSION=	0.9.3.11.31
 PORTREVISION=	0
 CATEGORIES=	audio python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -26,6 +26,7 @@ RUN_DEPENDS=	${PKGNAMEPREFIX}dnspython>=2.2.1:dns/py-dnspython@${PY_FLAVOR} \
 		${PKGNAMEPREFIX}requests>=2.28.1:www/py-requests@${PY_FLAVOR} \
 		${PKGNAMEPREFIX}rich>=13.3.2:textproc/py-rich@${PY_FLAVOR} \
 		${PKGNAMEPREFIX}wheel>=0.38.4:devel/py-wheel@${PY_FLAVOR} \
+		${PKGNAMEPREFIX}rapidfuzz>=3.14.0:devel/py-rapidfuzz@${PY_FLAVOR} \
 		bash:shells/bash \
 		xdg-open:devel/xdg-utils
 
@@ -64,7 +65,7 @@ VLC_RUN_DEPENDS+=	vlc:multimedia/vlc
 ICON_DIR=	share/icons/hicolor/512x512/apps
 
 post-patch:
-	@${REINPLACE_CDM} -e 's/\(distro =\) None/\1 ${OPSYS}/' \
+	@${REINPLACE_CMD} -e 's/\(distro =\) None/\1 ${OPSYS}/' \
 	-e 's/\(enable_notifications =\) -1/\1 0/' \
 	-e 's/\(remove_station_icons  =\) True/\1 False/' \
 	-e 's/\(xdg_compliant =\) False/\1 True/' \

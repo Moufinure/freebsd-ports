@@ -1,5 +1,5 @@
 PORTNAME=	eksctl
-PORTVERSION=	0.210.0
+PORTVERSION=	0.234.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	sysutils
 
@@ -11,13 +11,13 @@ LICENSE=	APACHE20
 
 RUN_DEPENDS=	kubectl:sysutils/kubectl
 
-USES=		go:1.24,modules
+USES=		go:modules
 
 PLIST_FILES=	bin/${PORTNAME}
 
 GO_MODULE=	github.com/eksctl-io/${PORTNAME}
 GO_TARGET=	./cmd/${PORTNAME}
-GO_BUILDFLAGS=	-ldflags="-X github.com/weaveworks/eksctl/pkg/version.gitCommit=b54410c56b4c \
+GO_BUILDFLAGS=	-ldflags="-X github.com/weaveworks/eksctl/pkg/version.gitCommit=b2b0d187ddda \
 		-X github.com/weaveworks/eksctl/pkg/version.buildDate=$$(date +%Y-%m-%dT%H:%M:%SZ)"
 
 .include <bsd.port.mk>

@@ -1,5 +1,5 @@
 PORTNAME=	liboqs
-DISTVERSION=	0.13.0
+DISTVERSION=	0.16.0
 CATEGORIES=	security
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -14,8 +14,10 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pytest>0:devel/py-pytest@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>=0:devel/py-pyyaml@${PY_FLAVOR} \
 		bash:shells/bash
 
-USES=		cmake:testing python:test shebangfix ssl
+USES=		cmake:testing cpe python:test shebangfix ssl
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	openquantumsafe
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	open-quantum-safe
@@ -31,7 +33,7 @@ BINARY_ALIAS=	python3=${PYTHON_CMD}
 
 .include <bsd.port.options.mk>
 
-.if ${ARCH} == amd64 || ${ARCH} == aarch64 || ${ARCH} == risc64
+.if ${ARCH} == amd64 || ${ARCH} == aarch64 || ${ARCH} == risc64 || ${ARCH} == powerpc64le
 PLIST_SUB+=	KEM_BIKE="" # BIKE algorithm is limited by architecture in .CMake/alg_support.cmake
 .else
 PLIST_SUB+=	KEM_BIKE="@comment "

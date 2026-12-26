@@ -1,3 +1,3 @@
-TIMESTAMP = 1733536931
-SHA256 (sssd-sssd-2.9.6_GH0.tar.gz) = 8fc927fe9d627fdbe84b701c94a6b7e739127f48289bd466e18260a567f62244
-SIZE (sssd-sssd-2.9.6_GH0.tar.gz) = 6801499
+TIMESTAMP = 1798039469
+SHA256 (sssd-sssd-2.13.3_GH0.tar.gz) = 3ff5c3fc4c16ec54c9c4dca006bbffbefc97f4f13d9467e3388656dec3f45ee0
+SIZE (sssd-sssd-2.13.3_GH0.tar.gz) = 8307799

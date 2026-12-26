@@ -1,5 +1,5 @@
 PORTNAME=	couchdb3
-DISTVERSION=	3.5.0
+DISTVERSION=	3.5.4
 PORTREVISION=	1
 CATEGORIES=	databases
 MASTER_SITES=	APACHE/couchdb/source/${DISTVERSION}
@@ -18,9 +18,10 @@ NOT_FOR_ARCHS=	i386
 BUILD_DEPENDS=	erlang-runtime${_ERLVER}>=${_ERLVER}.0:lang/erlang-runtime${_ERLVER} \
 		rebar:devel/rebar
 LIB_DEPENDS=	libicudata.so:devel/icu \
-		libmozjs-102.so:lang/spidermonkey102
+		libmozjs-128.so:lang/spidermonkey128
+RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss
 
-USES=		compiler:c++17-lang cpe gmake libtool ncurses
+USES=		compiler:c++17-lang cpe gmake libtool ncurses ssl
 CPE_VENDOR=	apache
 CPE_PRODUCT=	couchdb
 USE_RC_SUBR=	${PORTNAME}
@@ -29,12 +30,12 @@ HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--skip-deps \
 		--user ${USERS} \
 		--rebar ${LOCALBASE}/bin/rebar \
-		--spidermonkey-version 102
+		--spidermonkey-version 128
 
 MAKE_ENV=	PATH=${LOCALBASE}/lib/erlang${_ERLVER}/bin:${PATH}
 ALL_TARGET=	release
 
-CONFLICTS=	couchdb[24]*
+CONFLICTS=	couchdb4*
 
 SUB_FILES=	pkg-message
 SUB_LIST=	APPDIR=${_APPDIR} \
@@ -46,14 +47,19 @@ SUB_LIST=	APPDIR=${_APPDIR} \
 USERS=		couchdb
 GROUPS=		couchdb
 
-PLIST_SUB=	VERSION=${DISTVERSION}
+PLIST_FILES=	share/man/man1/apachecouchdb.1.gz \
+		"@dir(couchdb,couchdb,750) /var/db/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/log/${PORTNAME}" \
+		"@dir(couchdb,couchdb,750) /var/run/${PORTNAME}" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/local.ini.sample" \
+		"@sample(couchdb,couchdb,640) ${ETCDIR}/vm.args.sample"
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_SUB=	yes
 
 _APPDIR=	${LOCALBASE}/libexec/${PORTNAME}
 _DBDIR?=	/var/db/${PORTNAME}
-_ERLVER?=	27
+_ERLVER?=	28
 _LOGDIR?=	/var/log/${PORTNAME}
 _LOGFILE?=	${_LOGDIR}/couch.log
 _RELDIR=	${_APPDIR}/releases/${DISTVERSION}
@@ -118,6 +124,8 @@ do-install:
 		${WRKSRC}/rel/couchdb/var
 	(cd ${WRKSRC}/rel/couchdb && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${_APPDIR})
+# these empty dirs are created at runtime by couchdb; do not ship them
+	${FIND} ${STAGEDIR}${_APPDIR}/lib/couch-*/priv -type d -empty -delete
 # strip binaries, and mark as executable, along with scripts
 # -- this was not as straightforward as it could have been
 	${FIND} ${STAGEDIR}${_APPDIR} -type f -name 'couchjs*' -exec ${STRIP_CMD} \
@@ -140,6 +148,14 @@ post-install:
 	${MKDIR} ${STAGEDIR}${_DBDIR} \
 		${STAGEDIR}${_LOGDIR} \
 		${STAGEDIR}${_RUNDIR}
+
+post-stage:
+# build the packing list from the staged tree so a version bump never
+# leaves a stale pkg-plist. runs after do-install and every option's
+# post-install-<opt>-on, so DOCS are included. paths are relative to ${PREFIX}.
+	@(cd ${STAGEDIR}${PREFIX} && \
+		${FIND} libexec/${PORTNAME} www/${PORTNAME} -type f) \
+		| ${SORT} >> ${TMPPLIST}
 
 post-install-DOCS-on:
 	(cd ${WRKSRC}/share/docs/html && \

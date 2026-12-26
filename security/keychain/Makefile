@@ -1,37 +1,37 @@
 PORTNAME=	keychain
-PORTVERSION=	2.8.5
-PORTREVISION=	1
+PORTVERSION=	2.9.8
 CATEGORIES=	security
 
-MAINTAINER=	garga@FreeBSD.org
+MAINTAINER=	adamw@FreeBSD.org
 COMMENT=	User-friendly front-end to ssh-agent(1)
-WWW=		https://www.funtoo.org/Keychain
+WWW=		https://kernel-seeds.org/projects/keychain/
 
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
-
-USE_GITHUB=	yes
-GH_ACCOUNT=	funtoo
-
-CONFLICTS_INSTALL=	py*-pycoin # bin/keychain
-
-OPTIONS_DEFINE=	DOCS
-
-NO_BUILD=	yes
-
-PLIST_FILES=	bin/${PORTNAME} \
-		share/man/man1/keychain.1.gz
-
-PORTDOCS=	ChangeLog README.md
 
 .if !exists(${LOCALBASE}/bin/ssh-agent) && !exists(/usr/bin/ssh-agent)
 RUN_DEPENDS+=	ssh-agent:security/openssh-portable
 .endif
 
+USES=		perl5
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	danielrobbins
+USE_PERL5=	build
+
+CONFLICTS_INSTALL=	py*-pycoin # bin/keychain
+
+PLIST_FILES=	bin/keychain \
+		share/man/man1/keychain.1.gz
+PORTDOCS=	ChangeLog.md README.md
+
+OPTIONS_DEFINE=	DOCS
+
 do-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin
+	${INSTALL_SCRIPT} ${WRKSRC}/keychain ${STAGEDIR}${PREFIX}/bin
 	${INSTALL_MAN} ${WRKSRC}/keychain.1 ${STAGEDIR}${PREFIX}/share/man/man1
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
+
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC} && ${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>

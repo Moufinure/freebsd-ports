@@ -1,9 +1,9 @@
 PORTNAME=		sope
-PORTVERSION=		5.12.1
+PORTVERSION=		5.12.14
 CATEGORIES=		devel gnustep
 MASTER_SITES=		https://packages.sogo.nu/sources/
-DISTNAME=		SOPE-${PORTVERSION}
 PKGNAMESUFFIX=		-${FLAVOR}
+DISTNAME=		SOPE-${PORTVERSION}
 
 MAINTAINER=		acm@FreeBSD.org
 COMMENT=		Extensive set of GNUstep web application frameworks
@@ -12,7 +12,7 @@ WWW=			https://sogo.nu/
 LICENSE=		LGPL20
 
 FLAVORS=		mysql pgsql
-FLAVOR?=		${FLAVORS[1]}
+FLAVOR?=		${FLAVORS:[1]}
 
 USES=			gmake gnome iconv gnustep
 USE_GNOME=		libxml2
@@ -35,8 +35,8 @@ WRKSRC=			${WRKDIR}/SOPE
 OPTIONS_DEFINE=		LDAP
 OPTIONS_DEFAULT=	LDAP
 
-OPTIONS_SINGLE_DATABASE=MYSQL PGSQL
 OPTIONS_SINGLE=		DATABASE
+OPTIONS_SINGLE_DATABASE=MYSQL PGSQL
 DATABASE_DESC=		Database support
 
 OPTIONS_SUB=		yes

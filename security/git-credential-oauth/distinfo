@@ -1,7 +1,7 @@
-TIMESTAMP = 1746510492
-SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/v0.15.1.mod) = f1a282a6deb3e2bd50204306f038b40bdfdef48efb45a2dbe1316ff8df06f162
-SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/v0.15.1.mod) = 116
-SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/v0.15.1.zip) = fb80bf76eb0bac087218d1ffd58ed98bc214005c10e0408ba87af74b8e4b637e
-SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/v0.15.1.zip) = 20205
-SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/hickford-git-credential-oauth-v0.15.1_GH0.tar.gz) = 0a0aea60bfeb19c9fa9d8bc2428c71a8b08c2b20b939a16b0709baf24d2ec7fa
-SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.15.1_GH0/hickford-git-credential-oauth-v0.15.1_GH0.tar.gz) = 16105
+TIMESTAMP = 1798100933
+SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/v0.18.1.mod) = 7738ffd51e54b85422ab99865f5e90cbad04be4a6ce1398051513994d12c0b71
+SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/v0.18.1.mod) = 142
+SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/v0.18.1.zip) = 0db6371fab7723045446ff4788e41400d3bb9a705890c5da02a840ff0dcddbf1
+SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/v0.18.1.zip) = 23517
+SHA256 (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/hickford-git-credential-oauth-v0.18.1_GH0.tar.gz) = 4d361ed2537ed8f5aac101bcb184a386798afd5cb21df9615bfd020802052ba9
+SIZE (go/security_git-credential-oauth/hickford-git-credential-oauth-v0.18.1_GH0/hickford-git-credential-oauth-v0.18.1_GH0.tar.gz) = 18503

@@ -11,13 +11,16 @@ WWW=		https://metacpan.org/release/JSON-Hyper
 
 LICENSE=	MIT
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-JSON>=2.0:converters/p5-JSON \
-		p5-JSON-Path>=0:devel/p5-JSON-Path \
-		p5-URI>=1.30:net/p5-URI \
-		p5-libwww>=0:www/p5-libwww
+BUILD_RUN_DEPENDS=	p5-JSON-Path>=0:devel/p5-JSON-Path \
+			p5-JSON>=2.0:converters/p5-JSON \
+			p5-libwww>=0:www/p5-libwww \
+			p5-URI>=1.30:net/p5-URI
 
 USES=		perl5
 USE_PERL5=	configure
+
+# Remove old, broken, bundled Scalar::Util
+post-extract:
+	${RM} -rf ${WRKSRC}/inc/Scalar
 
 .include <bsd.port.mk>

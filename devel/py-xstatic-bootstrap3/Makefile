@@ -7,19 +7,18 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	3
 DISTNAME=	XStatic-Bootstrap-${DISTVERSION}
 
-MAINTAINER=	bofh@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Bootstrap 3.1.1 (XStatic packaging standard)
 WWW=		https://getbootstrap.com/
 
 LICENSE=	MIT
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_VENDOR=	getbootstrap
+CPE_PRODUCT=	bootstrap
+CPE_VERSION=	${PORTVERSION:R}
 
 NO_ARCH=	yes
-
-#post-patch:
-#	@${REINPLACE_CMD} -e "s|xs.PACKAGE_NAME|'xstatic-bootstrap'|g" \
-#		${WRKSRC}/setup.py
 
 .include <bsd.port.mk>

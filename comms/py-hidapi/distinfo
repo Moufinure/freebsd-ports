@@ -1,3 +1,3 @@
-TIMESTAMP = 1705544232
-SHA256 (trezor-cython-hidapi-0.14.0_GH0.tar.gz) = 211b0cb99b1f9724f3d1b09d198d764b7eca77514ae86584e3f3ce872aefff51
-SIZE (trezor-cython-hidapi-0.14.0_GH0.tar.gz) = 22504
+TIMESTAMP = 1796886126
+SHA256 (hidapi-0.16.0.tar.gz) = b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc
+SIZE (hidapi-0.16.0.tar.gz) = 210846

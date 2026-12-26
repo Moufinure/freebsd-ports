@@ -1,10 +1,9 @@
 PORTNAME=	ogre3d
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.11.6
-PORTREVISION=	14
+DISTVERSION=	14.6.4
 CATEGORIES=	graphics devel
 
-MAINTAINER=	oliver@FreeBSD.org
+MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	Scene-oriented, flexible 3D engine written in C++
 WWW=		https://www.ogre3d.org/
 
@@ -12,28 +11,41 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libzzip.so:devel/zziplib \
-		libfreetype.so:print/freetype2
+		libfreetype.so:print/freetype2 \
+		libpugixml.so:textproc/pugixml
+#		libimgui.so:x11-toolkits/imgui
 
-CONFLICTS=	ogre3d19
-
-USES=		cmake compiler:c++11-lib pkgconfig sdl xorg
+USES=		cmake compiler:c++14-lang cpe localbase pkgconfig sdl xorg
 USE_LDCONFIG=	yes
 USE_SDL=	sdl2
 USE_XORG=	x11 xaw xext xrandr xt
+
+CPE_VENDOR=	${PORTNAME:tl}
+CPE_PRODUCT=	ogre
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	OGRECave
 GH_PROJECT=	ogre
 
+CONFLICTS=	ogre3d19
+
 PORTDOCS=	*
 
+CMAKE_ARGS+=	OGRE_MEDIA_PATH:STRING="share/OGRE/Media"
 CMAKE_ON=	OGRE_CONFIG_ENABLE_ZIP
-CMAKE_OFF=	OGRE_INSTALL_SAMPLES_SOURCE
+CMAKE_OFF=	OGRE_INSTALL_SAMPLES_SOURCE \
+		OGRE_BUILD_DEPENDENCIES \
+		OGRE_BUILD_COMPONENT_OVERLAY_IMGUI
 
-OPTIONS_DEFINE=		CSHARP DOCS FREEIMAGE JAVA OPENEXR OPENGL PROFILE \
+OPTIONS_DEFINE=		BULLET CSHARP DOCS FREEIMAGE JAVA OPENEXR OPENGL PROFILE \
 			PYTHON
 OPTIONS_DEFAULT=	FREEIMAGE OPENGL
 OPTIONS_SUB=		yes
+
+BULLET_DESC=		Build Bullet bindings
+BULLET_CMAKE_BOOL=	OGRE_BUILD_COMPONENT_BULLET
+BULLET_IMPLIES=		PYTHON
+BULLET_LIB_DEPENDS=	libBulletCollision.so:devel/bullet@double
 
 DOCS_BUILD_DEPENDS=	doxygen:devel/doxygen
 DOCS_CMAKE_BOOL=	OGRE_INSTALL_DOCS
@@ -44,6 +56,10 @@ FREEIMAGE_LIB_DEPENDS=	libfreeimage.so:graphics/freeimage
 
 OPENEXR_USE=		XORG=ice
 OPENEXR_CMAKE_BOOL=	OGRE_BUILD_PLUGIN_EXRCODEC
+OPENEXR_BUILD_DEPENDS=	glslangValidator:graphics/glslang \
+			glslc:graphics/shaderc \
+			vulkan-headers>0:graphics/vulkan-headers \
+			${LOCALBASE}/lib/libvulkan.so:graphics/vulkan-loader
 OPENEXR_LIB_DEPENDS=	libOpenEXR.so:graphics/openexr \
 			libImath.so:math/Imath
 
@@ -58,28 +74,38 @@ PROFILE_CMAKE_BOOL=	OGRE_PROFILING
 CSHARP_DESC=		Build Csharp bindings
 CSHARP_CMAKE_BOOL=	OGRE_BUILD_COMPONENT_CSHARP
 CSHARP_BUILD_DEPENDS=	swig:devel/swig
+CSHARP_USES=		mono
 
 JAVA_CMAKE_BOOL=	OGRE_BUILD_COMPONENT_JAVA
 JAVA_BUILD_DEPENDS=	swig:devel/swig
 JAVA_VARS=		CMAKE_ARGS+=-DJAVA_HOME=${JAVA_HOME}
 JAVA_USES=		java
-JAVA_BROKEN=		error: incompatible types: SWIGTYPE_p_std__mapT_std__string_std__string_std__lessT_std__string_t_t__iterator cannot be converted to Iterator
+JAVA_CATEGORIES=	java
 
 PYTHON_CMAKE_BOOL=	OGRE_BUILD_COMPONENT_PYTHON
 PYTHON_BUILD_DEPENDS=	swig:devel/swig
 PYTHON_USES=		python
 
-CXXFLAGS+=		-DNDEBUG -I${LOCALBASE}/include -I${LOCALBASE}/include/Imath
+CXXFLAGS+=		-I${LOCALBASE}/include/Imath
+PLIST_SUB+=		LIBVERSION=${PORTVERSION:R} PORTVERSION=${PORTVERSION}
+
+.include <bsd.port.options.mk>
 
 post-patch:
 	@${REINPLACE_CMD} -e '\
 		s,defined(__x86_64__),& || defined(__amd64__),' \
 		${WRKSRC}/OgreMain/include/OgrePlatform.h
+.if ${ARCH:Naarch64:Namd64}
+	@${REINPLACE_CMD} -e '\
+		/check_cxx_compiler_flag(-msse OGRE_GCC_HAS_SSE)/d' \
+		${WRKSRC}/CMakeLists.txt
+.endif
 
 post-patch-PYTHON-on:
-	@${REINPLACE_CMD} -e 's/\(Python_ADDITIONAL_VERSIONS\) [0-9\.]*/\$1 ${PYTHON_VER}/' \
+	@${REINPLACE_CMD} -e '/Python_ADDITIONAL_VERSIONS/s/3.4/${PYTHON_VER}/g' \
+			  -e '/PUGIXML_VERSION/s/1.15/1.16/g' \
 		${WRKSRC}/CMake/Dependencies.cmake
-	@${REINPLACE_CMD} -e "s/dist-packages/site-packages/" \
+	@${REINPLACE_CMD} -e "s/dist-packages/site-packages/g" \
 		${WRKSRC}/Components/Python/CMakeLists.txt
 
 post-build-DOCS-on:

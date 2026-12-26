@@ -1,5 +1,5 @@
-TIMESTAMP = 1749640184
-SHA256 (go/devel_goreleaser/goreleaser-v2.10.2/v2.10.2.mod) = e54df2461ec014fddad52152f75e183e8f360ba88d2ef177e015c5b1d13c5a0a
-SIZE (go/devel_goreleaser/goreleaser-v2.10.2/v2.10.2.mod) = 20710
-SHA256 (go/devel_goreleaser/goreleaser-v2.10.2/v2.10.2.zip) = e5d7dc9f8e4f3bfda1cd5b88850f67e6fae876625a8e1bb701170cc0b4594b81
-SIZE (go/devel_goreleaser/goreleaser-v2.10.2/v2.10.2.zip) = 3365300
+TIMESTAMP = 1797092777
+SHA256 (go/devel_goreleaser/goreleaser-v2.20.6/v2.20.6.mod) = d0bcef5f3760234ec7f576ba39625368bc628532bb5abd9aee4529369a8f3bf4
+SIZE (go/devel_goreleaser/goreleaser-v2.20.6/v2.20.6.mod) = 20225
+SHA256 (go/devel_goreleaser/goreleaser-v2.20.6/v2.20.6.zip) = 7a35acd7a5c85e10f281d48565e3c32462ef95172bbca75586ea2d9b19547902
+SIZE (go/devel_goreleaser/goreleaser-v2.20.6/v2.20.6.zip) = 1303957

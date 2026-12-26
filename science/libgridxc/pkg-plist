@@ -23,6 +23,7 @@ include/libgridxc/gridxc_mesh1d.mod
 include/libgridxc/gridxc_mesh3d.mod
 include/libgridxc/gridxc_minvec.mod
 include/libgridxc/gridxc_moreparallelsubs.mod
+include/libgridxc/gridxc_param_dict.mod
 include/libgridxc/gridxc_precision.mod
 include/libgridxc/gridxc_radfft.mod
 include/libgridxc/gridxc_sorting.mod
@@ -37,6 +38,6 @@ lib/cmake/libgridxc/libgridxc-config.cmake
 lib/cmake/libgridxc/libgridxc-targets-%%CMAKE_BUILD_TYPE%%.cmake
 lib/cmake/libgridxc/libgridxc-targets.cmake
 lib/libgridxc.so
-lib/libgridxc.so.1
-lib/libgridxc.so.1.1.0
+lib/libgridxc.so.2
+lib/libgridxc.so.2.2.3
 libdata/pkgconfig/libgridxc.pc

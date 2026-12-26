@@ -1,10 +1,11 @@
 PORTNAME=	noto
-PORTVERSION=	2.047
+PORTVERSION=	2.057
 CATEGORIES=	x11-fonts
-MASTER_SITES=	https://github.com/googlefonts/noto-emoji/raw/v${PORTVERSION}/fonts/
+#MASTER_SITES=	https://github.com/googlefonts/noto-emoji/raw/v${PORTVERSION}/2D/fonts/
+MASTER_SITES=	https://github.com/googlefonts/noto-emoji/raw/v2026-09-24-unicode18_0/2D/fonts/
 PKGNAMESUFFIX=	-emoji
 DISTFILES=	NotoColorEmoji.ttf
-DIST_SUBDIR=	Noto
+DIST_SUBDIR=	Noto/Emoji/${PORTVERSION}
 EXTRACT_ONLY=	# empty
 
 MAINTAINER=	sunpoet@FreeBSD.org

@@ -1,5 +1,6 @@
 PORTNAME=	Graphics-Primitive-Driver-Cairo
 PORTVERSION=	0.47
+PORTREVISION=	1
 CATEGORIES=	graphics perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -12,12 +13,11 @@ LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Cairo>=0:graphics/p5-Cairo \
-		p5-Graphics-Primitive>=0:graphics/p5-Graphics-Primitive \
-		p5-Moose>=0:devel/p5-Moose \
-		p5-Text-Flow>=0:textproc/p5-Text-Flow
-TEST_DEPENDS=	p5-Graphics-Color>=0:graphics/p5-Graphics-Color
+BUILD_RUN_DEPENDS=	p5-Cairo>=0:graphics/p5-Cairo \
+			p5-Graphics-Primitive>=0:graphics/p5-Graphics-Primitive \
+			p5-Moose>=0:devel/p5-Moose \
+			p5-Text-Flow>=0:textproc/p5-Text-Flow
+TEST_DEPENDS=		p5-Graphics-Color>=0:graphics/p5-Graphics-Color
 
 NO_ARCH=	yes
 USES=		perl5

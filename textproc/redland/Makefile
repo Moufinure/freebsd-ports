@@ -4,7 +4,7 @@ PORTREVISION=	6
 CATEGORIES=	textproc
 MASTER_SITES=	http://download.librdf.org/source/
 
-MAINTAINER=	kde@FreeBSD.org
+MAINTAINER=	office@FreeBSD.org
 COMMENT=	High-level interface for RDF
 WWW=		https://librdf.org
 
@@ -37,7 +37,7 @@ OPTIONS_GROUP_STORAGE=	BDB MYSQL PGSQL SQLITE
 
 OPTIONS_SUB=	YES
 
-BDB_USES=		bdb:5
+BDB_USES=		bdb:18
 BDB_CONFIGURE_WITH=	bdb
 
 MYSQL_LIB_DEPENDS=	libunwind.so:devel/libunwind

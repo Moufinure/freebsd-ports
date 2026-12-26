@@ -1,5 +1,5 @@
-TIMESTAMP = 1749162944
-SHA256 (go/net-mgmt_victoria-logs/victoria-logs-v1.23.3-victorialogs/v1.23.3-victorialogs.mod) = edb02e4dd85fee7da52d814b6abdd1962ef2457bcca2bf887ebd99ac5222f9bf
-SIZE (go/net-mgmt_victoria-logs/victoria-logs-v1.23.3-victorialogs/v1.23.3-victorialogs.mod) = 9769
-SHA256 (go/net-mgmt_victoria-logs/victoria-logs-v1.23.3-victorialogs/v1.23.3-victorialogs.zip) = 2458a47127a804a8a9defb9bfebfc20ae7e139c24624739ac3daa1b1047d6de9
-SIZE (go/net-mgmt_victoria-logs/victoria-logs-v1.23.3-victorialogs/v1.23.3-victorialogs.zip) = 23308771
+TIMESTAMP = 1795762922
+SHA256 (go/net-mgmt_victoria-logs/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0/go.mod) = c304e5c359402d60097d037acd67028984e2aebc480a4ea754d2d9af736c7a38
+SIZE (go/net-mgmt_victoria-logs/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0/go.mod) = 1000
+SHA256 (go/net-mgmt_victoria-logs/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0.tar.gz) = 80bdd76a01250991389dc82c48c4d813c44626bf01bff46f0b0811098c57e129
+SIZE (go/net-mgmt_victoria-logs/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0/VictoriaMetrics-VictoriaLogs-v1.55.0_GH0.tar.gz) = 20828847

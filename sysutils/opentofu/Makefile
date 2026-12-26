@@ -1,16 +1,22 @@
 PORTNAME=	opentofu
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.1
+DISTVERSION=	1.13.12
 CATEGORIES=	sysutils
+MASTER_SITES=	https://raw.githubusercontent.com/${PORTNAME}/${PORTNAME}/${DISTVERSIONFULL}/
+DISTFILES=	go.mod \
+		go-vendor/go-getter/go.mod
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Tool for building, changing, and versioning infrastructure
 WWW=		https://opentofu.org/
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.22,modules
+USES=		go:modules
+USE_GITHUB=	yes
+GH_ACCOUNT=	opentofu
+
 GO_MODULE=	github.com/opentofu/opentofu
 GO_TARGET=	./cmd/tofu
 GO_BUILDFLAGS=	-o bin/

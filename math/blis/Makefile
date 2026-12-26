@@ -1,12 +1,12 @@
 PORTNAME=	blis
-PORTVERSION=	1.1
+PORTVERSION=	2.1
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Software framework for high-performance BLAS-like libraries
 WWW=		https://github.com/flame/blis
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	bash:shells/bash

@@ -1,6 +1,6 @@
 PORTNAME=	telepathy-gabble
 PORTVERSION=	0.18.4
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	net-im
 MASTER_SITES=	http://telepathy.freedesktop.org/releases/${PORTNAME}/
 
@@ -19,16 +19,18 @@ LIB_DEPENDS=	libsoup-2.4.so:devel/libsoup \
 		libdbus-glib-1.so:devel/dbus-glib \
 		libdbus-1.so:devel/dbus \
 		libgnutls.so:security/gnutls \
-		libuuid.so:misc/e2fsprogs-libuuid \
+		libuuid.so:misc/libuuid \
 		libloudmouth-1.so:net-im/loudmouth
 RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
 		libnice-gst1>=0:net-im/libnice-gst1
 
 PORTSCOUT=	limitw:1,even
 
-USES=		alias gmake gnome libtool pathfix pkgconfig python:build \
+USES=		cpe gmake gnome libtool pathfix pkgconfig python:build \
 		shebangfix sqlite ssl
 USE_GNOME=	glib20 gtksourceview3 libxslt:build
+CPE_VENDOR=	simon_mcvittie
+CPE_PRODUCT=	telepathy_gabble
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ARGS=	--with-ca-certificates=${LOCALBASE}/share/certs/ca-root-nss.crt

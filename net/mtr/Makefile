@@ -1,7 +1,6 @@
 PORTNAME=	mtr
-PORTVERSION=	0.95
+PORTVERSION=	0.97
 DISTVERSIONPREFIX=	v
-PORTREVISION=	2
 CATEGORIES=	net
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -24,8 +23,10 @@ nox11_PKGNAMESUFFIX=	-nox11
 CONFIGURE_ARGS+=--with-gtk
 USE_GNOME=	gtk20
 USES+=		gnome
+PLIST_SUB=	X11=""
 .else
 CONFIGURE_ARGS+=--without-gtk
+PLIST_SUB=	X11="@comment "
 .endif
 
 USE_GITHUB=	yes

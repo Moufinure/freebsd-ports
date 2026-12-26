@@ -1,7 +1,7 @@
 PORTNAME=	cdo
-PORTVERSION=	2.5.2
+DISTVERSION=	2.6.6_1
 CATEGORIES=	science
-MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/29938/ \
+MASTER_SITES=	https://code.mpimet.mpg.de/attachments/download/30254/ \
 		LOCAL/sunpoet
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -11,7 +11,7 @@ WWW=		https://code.mpimet.mpg.de/projects/cdo
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		compiler:c++20-lang gmake libtool localbase pathfix python:build
+USES=		compiler:c++20-lang gmake libtool localbase python:build
 
 CONFIGURE_ARGS=	--disable-data \
 		--disable-extra \
@@ -19,10 +19,12 @@ CONFIGURE_ARGS=	--disable-data \
 		--disable-ieg \
 		--disable-openmp \
 		--disable-service \
+		--enable-cdi-app \
 		--enable-cdi-lib \
 		--program-transform-name="" \
 		--with-zlib=/usr
 CONFIGURE_ENV=	PYTHON=${PYTHON_CMD}
+CXXFLAGS+=	-fexperimental-library # std::jthread
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip
 MAKE_JOBS_UNSAFE=	yes
@@ -59,12 +61,11 @@ SZIP_LIB_DEPENDS=	libsz.so:science/libaec
 UDUNITS_CONFIGURE_WITH=	udunits2
 UDUNITS_LIB_DEPENDS=	libudunits2.so:science/udunits
 UUID_CONFIGURE_OFF=	ac_cv_func_uuid_create=no ac_cv_have_decl_uuid_create=no ac_cv_have_decl_uuid_generate=no ac_cv_lib_uuid_uuid_generate=no
-UUID_LIB_DEPENDS=	libuuid.so:misc/e2fsprogs-libuuid
+UUID_LIB_DEPENDS=	libuuid.so:misc/libuuid
 
 post-patch:
 	@${REINPLACE_CMD} -e '/^SUBDIRS = / s| contrib||' ${WRKSRC}/Makefile.in
 	@${REINPLACE_CMD} -e 's|$$(libdir)/\($$$$pkgconfigfile\)|${PREFIX}/libdata/\1|' ${WRKSRC}/libcdi/src/Makefile.in
-	@${REINPLACE_CMD} -e 's|unsigned32 |uint32_t |' ${WRKSRC}/libcdi/src/cdilib.c ${WRKSRC}/libcdi/src/util.c
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/libcdi/src/cdi.inc ${STAGEDIR}${PREFIX}/include/cdi.inc

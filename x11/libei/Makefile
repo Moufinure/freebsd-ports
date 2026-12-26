@@ -1,5 +1,5 @@
 PORTNAME=	libei
-DISTVERSION=	1.4.1
+DISTVERSION=	1.6.0
 CATEGORIES=	x11
 
 MAINTAINER=	jbeich@FreeBSD.org
@@ -27,7 +27,8 @@ GH_TUPLE=	nemequ:munit:v0.2.0-38-gfbbdf14:munit/subprojects/munit
 GL_SITE=	https://gitlab.freedesktop.org
 GL_ACCOUNT=	libinput
 BINARY_ALIAS=	python3=${PYTHON_CMD}
-MESON_ARGS=	-Dsd-bus-provider=basu -Dtests=disabled
+MESON_DISABLED=	tests
+MESON_ARGS=	-Dsd-bus-provider=basu
 PLIST_SUB=	VERSION=${PORTVERSION}
 
 OPTIONS_DEFINE=	BASU
@@ -51,10 +52,4 @@ pre-test:
 		${TOUCH} ${WRKDIR}/.meson_build_tests; \
 	fi
 
-.include <bsd.port.pre.mk>
-
-.if ${PYTHON_REL} < 31100
-TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}StrEnum>0:devel/py-strenum@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

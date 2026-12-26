@@ -1,16 +1,16 @@
 PORTNAME=	grpc-gateway
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.26.3
+DISTVERSION=	2.35.0
 CATEGORIES=	devel
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	gRPC to JSON proxy generator following the gRPC HTTP spec
 WWW=		https://github.com/grpc-ecosystem/grpc-gateway/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.23,modules
+USES=		go:modules
 
 GO_MODULE=	github.com/grpc-ecosystem/grpc-gateway/v2
 GO_TARGET=	./protoc-gen-grpc-gateway \

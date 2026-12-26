@@ -1,5 +1,5 @@
 PORTNAME=	libddwaf
-PORTVERSION=	1.24.1
+PORTVERSION=	2.2.1
 CATEGORIES=	devel
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -11,6 +11,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE.Apache
 LICENSE_FILE_BSD3CLAUSE=${WRKSRC}/LICENSE.BSD3
 
+BUILD_DEPENDS=	rapidjson>=0:devel/rapidjson
 LIB_DEPENDS=	libac.so:devel/libac \
 		libinjection.so:devel/libinjection \
 		libre2.so:devel/re2 \
@@ -19,6 +20,7 @@ LIB_DEPENDS=	libac.so:devel/libac \
 USES=		cmake compiler:c++20-lang localbase:ldflags
 
 CFLAGS+=	-I${LOCALBASE}/include/re2
+CMAKE_ARGS=	-DGIT_COMMIT="510d0e15501776157f6dff52a280b0a85b9c307d"
 CMAKE_OFF=	LIBDDWAF_TESTING \
 		LIBDDWAF_TEST_COVERAGE
 CMAKE_ON=	LIBDDWAF_BUILD_SHARED \

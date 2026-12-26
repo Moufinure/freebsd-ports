@@ -1,5 +1,5 @@
-TIMESTAMP = 1747839341
-SHA256 (elixir/1.18.4/Docs.zip) = c3843e096ed82f4e7107dddb6e53a1c3179b28724315e3ec419e3078908800da
-SIZE (elixir/1.18.4/Docs.zip) = 5745595
-SHA256 (elixir/1.18.4/elixir-lang-elixir-v1.18.4_GH0.tar.gz) = 8e136c0a92160cdad8daa74560e0e9c6810486bd232fbce1709d40fcc426b5e0
-SIZE (elixir/1.18.4/elixir-lang-elixir-v1.18.4_GH0.tar.gz) = 3397219
+TIMESTAMP = 1793898123
+SHA256 (elixir/1.20.5/Docs.zip) = 1946681e16e2ece833b918e90f7ea79436e5b03b2a9b74b4a6f2dd1661f33e35
+SIZE (elixir/1.20.5/Docs.zip) = 6819387
+SHA256 (elixir/1.20.5/elixir-lang-elixir-v1.20.5_GH0.tar.gz) = 3d99f2e129418800817e0e5a3ce4812c34537a32d50e37578189e90c79de7062
+SIZE (elixir/1.20.5/elixir-lang-elixir-v1.20.5_GH0.tar.gz) = 3687776

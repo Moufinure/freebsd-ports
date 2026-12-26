@@ -1,10 +1,8 @@
 PORTNAME=	ringrtc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.52.0
-PORTREVISION=	1
+DISTVERSION=	2.76.0
 CATEGORIES=	multimedia
-MASTER_SITES=	LOCAL/mikael/ringrtc/:base \
-		LOCAL/mikael/ringrtc/:boringssl \
+MASTER_SITES=	LOCAL/mikael/ringrtc/:boringssl \
 		LOCAL/mikael/ringrtc/:build \
 		LOCAL/mikael/ringrtc/:buildtools \
 		LOCAL/mikael/ringrtc/:catapult \
@@ -21,8 +19,7 @@ MASTER_SITES=	LOCAL/mikael/ringrtc/:base \
 		LOCAL/mikael/ringrtc/:testing \
 		LOCAL/mikael/ringrtc/:third_party \
 		LOCAL/mikael/ringrtc/:tools
-DISTFILES=	base-${BASE_REV}.tar.gz:base \
-		boringssl-${BORINGSSL_REV}.tar.gz:boringssl \
+DISTFILES=	boringssl-${BORINGSSL_REV}.tar.gz:boringssl \
 		build-${BUILD_REV}.tar.gz:build \
 		buildtools-${BUILDTOOLS_REV}.tar.gz:buildtools \
 		catapult-${CATAPULT_REV}.tar.gz:catapult \
@@ -47,7 +44,7 @@ WWW=		https://github.com/signalapp/ringrtc
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	amd64
 
 BUILD_DEPENDS=	gn:devel/gn \
 		protoc:devel/protobuf
@@ -56,7 +53,7 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libharfbuzz.so:print/harfbuzz \
 		libpulse.so:audio/pulseaudio
 
-USES=		cargo gnome jpeg localbase:ldflags ninja pkgconfig python:build \
+USES=		cargo gnome jpeg llvm:min=21,build localbase:ldflags ninja pkgconfig python:build \
 		tar:xz
 USE_GNOME=	glib20
 USE_GITHUB=	yes
@@ -65,32 +62,35 @@ GH_TUPLE=	signalapp:ringrtc:${DISTVERSIONPREFIX}${DISTVERSION} \
 		signalapp:webrtc:${WEBRTC_REV}:webrtc
 
 # sh net-im/signal-desktop/get_deps.sh
-WEBRTC_REV=	6998c
+WEBRTC_REV=	8037f
 
 # modify webrtc_fetch.sh, then sh webrtc_fetch.sh
-BASE_REV=		e0914b7606a151a3a12e994c400519f2e291c53f
-BORINGSSL_REV=		d4b6eb542d4fd109baacd550935efd00c521e674
-BUILD_REV=		64e296c42a93fbd27acc9a94713e4289273409b2
-BUILDTOOLS_REV=		a660247d3c14a172b74b8e832ba1066b30183c97
-CATAPULT_REV=		b15611f18b506cf9dbc03e9bf87dbc8df549ccce
-ICU_REV=		bbccc2f6efc1b825de5f2c903c48be685cd0cf22
-LIBCUBEB_VER=		0.27.0
-LIBJPEG_TURBO_REV=	927aabfcd26897abb9776ecf2a6c38ea5bb52ab6
-LIBSRTP_REV=		a52756acb1c5e133089c798736dd171567df11f5
-LIBVPX_REV=		7a65480684b1b28bb9defae164bf0dc78b32653e
-LIBYUV_REV=		10592b60c0b2c33210b7752454253dc2625b4305
-NASM_REV=		f477acb1049f5e043904b87b825c5915084a9a29
-OPUS_REV=		0e30966b198ad28943799eaf5b3b08100b6f70c3
-PERFETTO_REV=		a0c2bc7919f7467cf4a8287c8389c3f96a3fcbac
-PROTOBUFJS_REV=		e34549db516f8712f678fcd4bc411613b5cc5295
-RE2_REV=		6dcd83d60f7944926bfd308cc13979fc53dd69ca
-TESTING_REV=		63412fdcdfe281e6b9531a5e1086a59c0b9e6909
-THIRD_PARTY_REV=	d212a71416ad7c6ceca04d6d27dfdd84fd00c04c
-TOOLS_REV=		6820cc03cc8a4b1fb99747f30e8249d138a70981
+BORINGSSL_REV=		d9cace2c916914c437a10bf987017ba7792c0d57
+BUILD_REV=		8a8d38839a9cfa81823701f32d67d66343d70876
+BUILDTOOLS_REV=		4277578aa9c45906e51ad33cac1a5a7ad5288010
+CATAPULT_REV=		1d18f6e11082de030c45fd55b556d15e3aa628a8
+ICU_REV=		8cc91d9b6ab9991802fd208ee03a69714fd0251c
+LIBCUBEB_VER=		0.38.0
+LIBJPEG_TURBO_REV=	640f254ad0fa03f6b1f29f89b7dd9366f2f6e533
+LIBSRTP_REV=		cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e
+LIBVPX_REV=		5ae5478f99abbe42101906d955458b3c98b587dd
+LIBYUV_REV=		26e56be0f984af3dae4d0c0ab7a0bac8ac20e1b0
+NASM_REV=		525a09a813be0f75b646ee93fc2a31c27b87d722
+OPUS_REV=		212d66c20944d0a0db91132f826a27dd0d5edd5d
+PERFETTO_REV=		de794788d545dcf05aacece46a7fb5385b52ac77
+PROTOBUFJS_REV=		e6d763860001ba1a76a63adcff5efb12b1c96024
+RE2_REV=		972a15cedd008d846f1a39b2e88ce48d7f166cbd
+TESTING_REV=		b96dbc743d8b46742aed1bedf3e015eaeb9b2b09
+THIRD_PARTY_REV=	8f1da83155caaa0d454042bffcbcdb7f1fcae844
+TOOLS_REV=		cb56cfe8ee79eb6941be2be94b34bb222ff1b68f
 
-BINARY_ALIAS=	vpython3=${PYTHON_CMD}
+BINARY_ALIAS=	python3=${PYTHON_CMD} \
+		vpython3=${PYTHON_CMD} \
+		c++=${CXX} \
+		cxx=${CXX} \
+		cc=${CC}
 
-# Keep in sync with https://github.com/signalapp/ringrtc/blob/v${DISTVERSION}/bin/build-electron#L119
+# Keep in sync with https://github.com/signalapp/ringrtc/blob/v2.53.0/bin/build-desktop#L130
 # Run "gn args out/release --list" for all variables.
 # Some parts don't have use_system_* flag, and can be turned on/off by using
 # replace_gn_files.py script, some parts just turned on/off for target host
@@ -111,13 +111,18 @@ GN_ARGS+=	rtc_build_examples=false \
 		use_custom_libcxx=false \
 		use_custom_libunwind=true \
 		use_lld=true \
+		use_llvm_libatomic=false \
 		use_sysroot=false \
 		use_system_freetype=false \
 		use_system_harfbuzz=true \
 		use_system_libjpeg=true \
 		use_udev=false \
+		extra_cflags="${CFLAGS}" \
 		extra_cxxflags="${CXXFLAGS}" \
-		extra_ldflags="${LDFLAGS}"
+		extra_ldflags="${LDFLAGS}" \
+		use_thin_lto=true \
+		thin_lto_enable_optimizations=true \
+		is_debug=false
 
 MAKE_ARGS=	-C out/${BUILDTYPE}
 
@@ -128,14 +133,20 @@ CARGO_INSTALL=		no
 
 USE_LDCONFIG=	yes
 
-MAKE_ENV=	OUTPUT_DIR=${WEBRTCDIR}/out
+MAKE_ENV+=	OUTPUT_DIR=${WEBRTCDIR}/out
 
 PLIST_FILES=	lib/libringrtc.so
+
+RUSTC_VERSION!= rustc -V 2>/dev/null || true
+MAKE_ENV+=	RUSTC_BOOTSTRAP=1
+
+GN_ARGS+=	enable_rust=true \
+		rust_sysroot_absolute="${LOCALBASE}" \
+		rustc_version="${RUSTC_VERSION}"
 
 post-extract:
 	${MKDIR} ${WRKDIR}/${PORTNAME}-${DISTVERSION}/src/webrtc
 	${MV} ${WRKDIR}/webrtc-${WEBRTC_REV} ${WEBRTCDIR}
-	${MV} ${WRKDIR}/base ${WEBRTCDIR}
 	${MV} ${WRKDIR}/build ${WEBRTCDIR}
 	${MV} ${WRKDIR}/buildtools ${WEBRTCDIR}
 	${MV} ${WRKDIR}/testing ${WEBRTCDIR}
@@ -155,9 +166,8 @@ post-extract:
 	${MV} ${WRKDIR}/tools ${WEBRTCDIR}
 
 post-patch:
-	${REINPLACE_CMD} "s|LOCALBASE|${LOCALBASE}|" \
-		${WEBRTCDIR}/build/toolchain/gcc_toolchain.gni \
-		${WEBRTCDIR}/buildtools/third_party/libc++/BUILD.gn
+	${REINPLACE_CMD} "s|%%LLVM_PREFIX%%|${LLVM_PREFIX}|g" \
+		${WEBRTCDIR}/build/toolchain/gcc_toolchain.gni
 	${RM} -r ${CARGO_VENDOR_DIR}/cubeb-sys-${LIBCUBEB_VER}/libcubeb/src/cubeb-pulse-rs
 
 	${ECHO_CMD} "# Generated from 'DEPS'" > ${WEBRTCDIR}/build/config/gclient_args.gni
@@ -168,6 +178,16 @@ pre-build:
 	cd ${WEBRTCDIR} && \
 		${SETENV} ${CONFIGURE_ENV} gn gen out/release --args='${GN_ARGS}'
 
+# after:
+# https://github.com/signalapp/webrtc/commit/4d1a574afc3a286433ff14399dc5a4a2db6e6dc5
+# https://github.com/signalapp/ringrtc/commit/6ce85e90017b224d07bdc190ce2871ceaf5fcb5a
+# https://github.com/signalapp/webrtc/commit/37c2ad2fce0f776ce21714f71871befd0d349e63
+# the api folder was removed but ringrtc/rffi/api is still in use in various place
+# https://github.com/signalapp/webrtc/blob/8037a/rtc_base/logging.h#L72  
+
+	${MKDIR} ${WEBRTCDIR}/ringrtc/rffi/api
+	cd ${WRKSRC}/src/rust/src/webrtc_include && ${COPYTREE_SHARE} . ${WEBRTCDIR}/ringrtc/rffi/api
+	
 # build webrtc first, ringrtc needs libwebrtc.a
 	cd ${WEBRTCDIR} \
 		&& ${MAKE_ENV} CC=ccache CXX=ccache ninja -C out/release

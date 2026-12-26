@@ -1,6 +1,6 @@
 PORTNAME=	fluent-bit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	4.0.3
+DISTVERSION=	5.2.2
 CATEGORIES=	sysutils
 
 MAINTAINER=	girgen@FreeBSD.org
@@ -9,15 +9,16 @@ WWW=		https://fluentbit.io/
 
 LICENSE=	APACHE20
 
-BROKEN_mips=	fails to build: conflicting types for 'restrict'
-BROKEN_mips64=	fails to build: conflicting types for 'restrict'
+LIB_DEPENDS=	libyaml.so:textproc/libyaml \
+		libzstd.so:archivers/zstd
 
-LIB_DEPENDS=	libyaml.so:textproc/libyaml
-
-USES=		bison cmake:noninja compiler:c11 gmake localbase:ldflags
+USES=		bison cmake:noninja compiler:c11 cpe gmake localbase:ldflags
 USE_GITHUB=	yes
 GH_ACCOUNT=	fluent
 USE_RC_SUBR=	${PORTNAME}
+
+CPE_VENDOR=	treasuredata
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 CMAKE_ARGS=	-DFLB_DEBUG=Off \
 		-DFLB_TRACE=Off
@@ -27,7 +28,7 @@ OPTIONS_DEFINE=		LUA_FILTER PGSQL SSL
 OPTIONS_DEFAULT=	LUA_FILTER PGSQL SSL
 LUA_FILTER_DESC=	Support for modifying incoming records using Lua scripts
 
-LUA_FILTER_USES=	luajit:luajit-devel pkgconfig
+LUA_FILTER_USES=	luajit:luajit pkgconfig
 LUA_FILTER_CMAKE_ON=	-DFLB_FILTER_LUA=On \
 			-DFLB_LUAJIT=On \
 			-DFLB_PREFER_SYSTEM_LIB_LUAJIT=On

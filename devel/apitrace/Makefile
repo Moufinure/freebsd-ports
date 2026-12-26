@@ -1,5 +1,5 @@
 PORTNAME=	apitrace
-DISTVERSION=	12.0
+DISTVERSION=	14.0
 CATEGORIES=	devel
 
 MAINTAINER=	freebsd@sysctl.cz
@@ -9,48 +9,45 @@ WWW=		https://apitrace.github.io
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	brotli>0:archivers/brotli \
-		googletest>0:devel/googletest \
-		libbacktrace>0:devel/libbacktrace \
-		png>0:graphics/png \
-		snappy>0:archivers/snappy
-
-LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
-		libbacktrace.so:devel/libbacktrace \
+BUILD_DEPENDS=	googletest>0:devel/googletest \
+		vulkan-headers>0:graphics/vulkan-headers
+LIB_DEPENDS=	libbacktrace.so:devel/libbacktrace \
+		libbrotlidec.so:archivers/brotli \
+		libbrotlienc.so:archivers/brotli \
 		libpng.so:graphics/png \
-		libsnappy.so:archivers/snappy
+		libsnappy.so:archivers/snappy \
+		libzstd.so:archivers/zstd
 
-USES=		cmake compiler:c++11-lang desktop-file-utils pkgconfig python shebangfix xorg
-USE_XORG=	x11
-
+USES=		cmake:testing compiler:c++17-lang gl localbase:ldflags pkgconfig \
+		python qt:6 shebangfix xorg
 USE_GITHUB=	yes
-GH_ACCOUNT=	apitrace
-GH_PROJECT=	apitrace
-GH_TUPLE=	microsoft:DirectXMath:e95d848:DirectXMath/thirdparty/directxmath
+GH_TUPLE=	microsoft:DirectXMath:apr2025:DirectXMath/thirdparty/directxmath \
+		facebook:zstd:v1.5.7:zstd/thirdparty/zstd
+USE_GL=		opengl
+USE_QT=		base
+USE_XORG=	x11
 
 SHEBANG_FILES=	scripts/*.py
 
-OPTIONS_DEFINE=		DOCS QT5 WAFFLE
-OPTIONS_DEFAULT=	QT5 WAFFLE
+CMAKE_ON=	ENABLE_QT6
+
+OPTIONS_DEFINE=		DOCS WAFFLE
+OPTIONS_DEFAULT=	WAFFLE
 OPTIONS_SUB=		yes
 
-QT5_USES=		qt:5
-QT5_USE=		QT=core,gui,network,widgets,buildtools:build,qmake:build
-QT5_CMAKE_BOOL=		ENABLE_GUI
-
 WAFFLE_DESC=		Use Waffle library to allow retrace on Wayland, headless etc.
+WAFFLE_BUILD_DEPENDS=	wayland-protocols>=0:graphics/wayland-protocols
 WAFFLE_LIB_DEPENDS=	libwaffle-1.so:graphics/waffle
 WAFFLE_CMAKE_BOOL=	ENABLE_WAFFLE
 
-LDFLAGS+=	-L${LOCALBASE}/lib
-
 post-patch:
-	${REINPLACE_CMD} -e 's|__linux__|__unix__|' ${WRKSRC}/retrace/glstate_images.cpp
+	${REINPLACE_CMD} 's|__linux__|__unix__|' \
+		${WRKSRC}/retrace/glstate_images.cpp
+	${REINPLACE_CMD} 's/0.0-unknown/${DISTVERSION}/g' \
+		${WRKSRC}/cmake/GenerateVersion.cmake
 
 post-install:
 	${RM} ${STAGEDIR}${DOCSDIR}/LICENSE.txt
-
-post-install-QT5-on:
-	${INSTALL_DATA} ${FILESDIR}/qapitrace.desktop ${STAGEDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${FILESDIR}/qapitrace.desktop ${STAGEDIR}${DESKTOPDIR}
 
 .include <bsd.port.mk>

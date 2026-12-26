@@ -1,10 +1,10 @@
 PORTNAME=	ppsspp
-DISTVERSIONPREFIX=	v
-DISTVERSION?=	1.19.2
+DISTVERSION=	2.0.2
 CATEGORIES=	emulators
+MASTER_SITES=	https://github.com/hrydgard/${PORTNAME}/releases/download/v${DISTVERSION}/
 
 MAINTAINER=	kreinholz@gmail.com
-COMMENT=	PSP emulator in C++ with dynarec JIT for x86, ARM, MIPS
+COMMENT?=	PSP emulator in C++ with dynarec JIT for x86, ARM, MIPS
 WWW=		https://www.ppsspp.org/
 
 LICENSE=	GPLv2+ BSD3CLAUSE
@@ -12,95 +12,74 @@ LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/LICENSE.TXT
 
 # Bi-endian architectures default to big for some reason
-NOT_FOR_ARCHS=	mips mips64 powerpc powerpc64 powerpcspe
+NOT_FOR_ARCHS=	powerpc powerpc64 powerpcspe
 NOT_FOR_ARCHS_REASON=	only little-endian is supported, see \
 		https://github.com/hrydgard/ppsspp/issues/8823
 
-BUILD_DEPENDS=	${LOCALBASE}/ffmpeg3/lib/libavcodec.a:multimedia/ffmpeg3
-
-LIB_DEPENDS=	libzip.so:archivers/libzip \
-		libsnappy.so:archivers/snappy \
-		libzstd.so:archivers/zstd \
+BUILD_DEPENDS=	rapidjson>0:devel/rapidjson \
+		curl>0:ftp/curl
+LIB_DEPENDS=	libchdr.so:devel/libchdr \
+		libfreetype.so:print/freetype2 \
+		libfribidi.so:converters/fribidi \
 		libminiupnpc.so:net/miniupnpc \
-		libopenxr_loader.so:graphics/openxr
+		libopenxr_loader.so:graphics/openxr \
+		libpng.so:graphics/png \
+		libsnappy.so:archivers/snappy \
+		libzip.so:archivers/libzip \
+		libzstd.so:archivers/zstd
 RUN_DEPENDS=	xdg-open:devel/xdg-utils
 
-USES=		cmake compiler:c++11-lib gl localbase:ldflags pkgconfig \
-		desktop-file-utils
-USE_GITHUB=	yes
-GH_ACCOUNT=	hrydgard
-GH_TUPLE?=	hrydgard:glslang:8.13.3743-948-g50e0708:glslang/ext/glslang \
-		google:cpu_features:v0.8.0-27-gfd4ffc1:cpu_features/ext/cpu_features \
-		rtissera:libchdr:26d27ca:libchdr/ext/libchdr \
-		unknownbrackets:ppsspp-debugger:d358a87:debugger/assets/debugger \
-		KhronosGroup:SPIRV-Cross:sdk-1.3.239.0:SPIRV/ext/SPIRV-Cross \
-		Kingcom:armips:v0.11.0-195-ga8d71f0:armips/ext/armips \
-		Kingcom:filesystem:v1.3.2-12-g3f1c185:filesystem/ext/armips/ext/filesystem \
-		RetroAchievements:rcheevos:v11.6.0-gef0e22b:rcheevos/ext/rcheevos \
-		Tencent:rapidjson:v1.1.0-415-g73063f5:rapidjson/ext/rapidjson \
-		hrydgard:ppsspp-lua:7648485:lua/ext/lua
-EXCLUDE=	libpng17 libzip zlib
+USES=		cmake compiler:c++11-lib gl localbase:ldflags pkgconfig tar:xz
 USE_GL=		glew opengl
-CMAKE_ON=	${LIBZIP MINIUPNPC SNAPPY ZSTD:L:S/^/USE_SYSTEM_/} USE_VULKAN_DISPLAY_KHR
-CMAKE_OFF=	USE_DISCORD
-LDFLAGS+=	-Wl,--as-needed # ICE/SM/X11/Xext, Qt5Network
+CMAKE_ON=	${FREETYPE LIBCHDR LIBZIP MINIUPNPC RAPIDJSON SNAPPY \
+		ZSTD:L:S/^/USE_SYSTEM_/} USE_VULKAN_DISPLAY_KHR
+CMAKE_OFF=	USE_DISCORD USE_SYSTEM_FFMPEG
+LDFLAGS+=	-Wl,--as-needed # ICE/SM/X11/Xext
+
+PPSSPP_SLAVE?=	no
+.if ${PPSSPP_SLAVE} == libretro
+CMAKE_ON+=	LIBRETRO
+PKGMESSAGE=
+PLIST_SUB=	LIBRETRO="" \
+		PPSSPP="@comment "
+.else
+USES+=			desktop-file-utils elfctl shared-mime-info sdl
+USE_SDL=		sdl3 ttf3
+ELF_FEATURES=		+wxneeded:PPSSPPSDL
 CONFLICTS_INSTALL=	${PORTNAME}-*
 DESKTOP_ENTRIES=	"PPSSPP" \
 			"" \
 			"${PORTNAME}" \
 			"${PORTNAME} %f" \
-			"Game;Emulator;" \
+			"Game;" \
 			""
-EXTRACT_AFTER_ARGS=	${EXCLUDE:S,^,--exclude ,}
-SUB_FILES=	pkg-message
+
+PLIST_SUB=	LIBRETRO="@comment " \
+		PPSSPP=""
 PORTDATA=	assets
 
 OPTIONS_DEFINE=		VULKAN
 OPTIONS_DEFAULT=	VULKAN
-OPTIONS_SINGLE=		GUI
-OPTIONS_SINGLE_GUI=	LIBRETRO QT5 SDL
-OPTIONS_EXCLUDE:=	${OPTIONS_EXCLUDE} ${OPTIONS_SINGLE_GUI}
-OPTIONS_SLAVE?=		SDL
-
-LIBRETRO_DESC=		libretro core for games/retroarch
 VULKAN_DESC=		Vulkan renderer
-LIBRETRO_LIB_DEPENDS=	libpng.so:graphics/png
-LIBRETRO_CMAKE_BOOL=	LIBRETRO
-LIBRETRO_PLIST_FILES=	lib/libretro/${PORTNAME}_libretro.so
-LIBRETRO_VARS=		CONFLICTS_INSTALL= DESKTOP_ENTRIES= PLIST= PORTDATA= PKGMESSAGE= SUB_FILES=
-QT5_LIB_DEPENDS=	libpng.so:graphics/png
-QT5_USES=		desktop-file-utils qt:5 shared-mime-info sdl
-QT5_USE=		QT=qmake:build,buildtools:build,linguisttools:build,core,gui,multimedia,opengl,widgets
-QT5_USE+=		SDL=sdl2 # audio, joystick
-QT5_CMAKE_BOOL=		USING_QT_UI
-QT5_VARS=		EXENAME=PPSSPPQt
-SDL_CATEGORIES=		wayland
-SDL_LIB_DEPENDS=	libpng.so:graphics/png
-SDL_USES=		shared-mime-info sdl
-SDL_USE=		SDL=sdl2
-SDL_VARS=		EXENAME=PPSSPPSDL
 VULKAN_RUN_DEPENDS=	${LOCALBASE}/lib/libvulkan.so:graphics/vulkan-loader
+.endif
+
+EXTRACT_AFTER_ARGS=	${libzip zlib:L:S,^,--exclude ,} \
+			--no-same-owner --no-same-permissions
 
 post-patch:
 	@${REINPLACE_CMD} -e 's/Linux/${OPSYS}/' ${WRKSRC}/assets/gamecontrollerdb.txt
 	@${REINPLACE_CMD} -e 's,/usr/share,${PREFIX}/share,' ${WRKSRC}/UI/NativeApp.cpp
-	@${REINPLACE_CMD} -e 's/"unknown"/"${DISTVERSIONFULL}"/' ${WRKSRC}/git-version.cmake
-	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|' ${WRKSRC}/cmake/Modules/FindFFmpeg.cmake
 
-do-install-LIBRETRO-on:
-	${MKDIR} ${STAGEDIR}${PREFIX}/${LIBRETRO_PLIST_FILES:H}
-	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/${LIBRETRO_PLIST_FILES:T} \
-		${STAGEDIR}${PREFIX}/${LIBRETRO_PLIST_FILES:H}
-.if ${OPTIONS_SLAVE} == LIBRETRO
-.  for d in applications icons mime ${PORTNAME}
-	${RM} -r ${STAGEDIR}${PREFIX}/share/${d}
-.  endfor
+.if ${PPSSPP_SLAVE} == libretro
+do-install:
+	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/libretro
+	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/${PORTNAME}_libretro.so \
+		${STAGEDIR}${PREFIX}/lib/libretro/
+	${RM} -r ${applications icons mime ${PORTNAME}:L:S|^|${STAGEDIR}${PREFIX}/share/|}
+.else
+post-install:
+	${MV} ${STAGEDIR}${PREFIX}/bin/PPSSPPSDL ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 .endif
-
-do-install-QT5-on do-install-SDL-on:
-.if exists(/usr/bin/elfctl)
-	${ELFCTL} -e +wxneeded ${STAGEDIR}${PREFIX}/bin/*
-.endif
-	${MV} ${STAGEDIR}${PREFIX}/bin/${EXENAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 
 .include <bsd.port.mk>

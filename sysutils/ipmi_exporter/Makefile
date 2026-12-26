@@ -1,9 +1,9 @@
 PORTNAME=	ipmi_exporter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.10.0
+DISTVERSION=	1.11.1
 CATEGORIES=	sysutils
 
-MAINTAINER=	meka@tilda.center
+MAINTAINER=	meka@sys.it.com
 COMMENT=	IPMI exporter for Prometheus
 WWW=		https://github.com/prometheus-community/ipmi_exporter
 
@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libfreeipmi.so:sysutils/freeipmi
 
-USES=		go:1.22,modules
+USES=		go:modules
 USE_RC_SUBR=	${PORTNAME}
 
 GO_MODULE=	github.com/prometheus-community/${PORTNAME}

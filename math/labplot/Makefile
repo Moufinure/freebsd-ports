@@ -1,9 +1,8 @@
 PORTNAME=	labplot
-DISTVERSION=	2.11.80
-PORTREVISION=	2
+DISTVERSION=	3.0.0
 CATEGORIES=	math kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/
-DIST_SUBDIR=	KDE/invent.kde.org
+DIST_SUBDIR=	KDE/${PORTNAME}
 
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Data plotting and function analysis tool by KDE
@@ -21,21 +20,22 @@ LIB_DEPENDS=	libQXlsxQt6.so:devel/qxlsx@qt6 \
 		libzstd.so:archivers/zstd
 
 USES=		bison cmake compiler:c++17-lang desktop-file-utils eigen:3 \
-		kde:6 pkgconfig qt:6 shared-mime-info xorg gettext
-USE_KDE=	archive completion config configwidgets coreaddons crash \
-		i18n iconthemes kio newstuff parts purpose service \
-		syntaxhighlighting textwidgets userfeedback widgetsaddons \
-		xmlgui \
+		gettext-tools kde:6 pkgconfig qt:6 shared-mime-info tar:xz xorg
+USE_KDE=	archive colorscheme completion config configwidgets coreaddons \
+		crash i18n iconthemes kio texteditor parts purpose \
+		syntaxhighlighting texteditor textwidgets userfeedback \
+		widgetsaddons xmlgui \
 		doctools:build ecm:build
 USE_QT=		base mqtt serialport svg
 USE_XORG=	x11 xcb
 
-KDE_INVENT=	110f258e44a45354c5219e497409a22185fa2933 education labplot
+CMAKE_OFF=	ENABLE_PYTHON_SDK
+CXXFLAGS+=	-Wno-error=undef
 
 PLIST_SUB=	SHLIB_VER=${PORTVERSION}
 
 OPTIONS_DEFINE=		CANTOR FITS FFTW3 HDF5 LIBCERF MATLAB NETCDF ORCUS \
-			ORIGINLAB READSTAT
+			ORIGINLAB PARQUET PYTHON READSTAT
 OPTIONS_DEFAULT:=	${OPTIONS_DEFINE}
 
 CANTOR_DESC=		KDE Cantor support
@@ -68,22 +68,29 @@ NETCDF_LIB_DEPENDS=	libnetcdf.so:science/netcdf
 NETCDF_CMAKE_BOOL=	ENABLE_NETCDF
 
 ORCUS_DESC=		Spreadsheet processing filters (via liborcus)
-ORCUS_LIB_DEPENDS=	libixion-0.18.so:textproc/libixion \
-			liborcus-0.18.so:devel/liborcus
+ORCUS_LIB_DEPENDS=	libixion-0.20.so:textproc/libixion \
+			liborcus-0.21.so:devel/liborcus
 ORCUS_CMAKE_BOOL=	ENABLE_ORCUS
 
 ORIGINLAB_DESC=		OriginLab project files support
 ORIGINLAB_LIB_DEPENDS=	liborigin.so:math/liborigin
 ORIGINLAB_CMAKE_BOOL=	ENABLE_LIBORIGIN
 
+PARQUET_DESC=		Apache Parquet/Arrow IPC/ORC support
+PARQUET_LIB_DEPENDS=	libarrow.so:databases/arrow
+PARQUET_CMAKE_BOOL=	ENABLE_PARQUET
+
+PYTHON_DESC=		Python scripting support
+PYTHON_USES=		python
+PYTHON_BUILD_DEPENDS=	shiboken6:devel/shiboken6-tools \
+			${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6@${PY_FLAVOR}
+PYTHON_LIB_DEPENDS=	libshiboken6.abi${PYTHON_MAJOR_VER}.so:devel/shiboken6@${PY_FLAVOR}
+PYTHON_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6@${PY_FLAVOR}
+PYTHON_CMAKE_BOOL=	ENABLE_PYTHON_SCRIPTING
+
 READSTAT_DESC=		SAS, SPSS, Stata data support
 READSTAT_LIB_DEPENDS=	libreadstat.so:math/readstat
 READSTAT_USES=		iconv
 READSTAT_CMAKE_BOOL=	ENABLE_READSTAT
-
-post-patch:
-# workaround for undefined version, to be fixed upstream
-	${REINPLACE_CMD} 's,QXLSX_VERSION_STRING,"1.5.0",' \
-		${WRKSRC}/src/frontend/AboutDialog.cpp
 
 .include <bsd.port.mk>

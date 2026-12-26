@@ -1,6 +1,5 @@
 PORTNAME=	open-vm-tools
-PORTVERSION=	12.5.0
-PORTREVISION=	1
+PORTVERSION=	13.1.10
 DISTVERSIONPREFIX=	stable-
 PORTEPOCH=	2
 CATEGORIES=	emulators
@@ -23,9 +22,11 @@ nox11_PKGNAMESUFFIX=		-nox11
 nox11_CONFLICTS_INSTALL=	open-vm-tools
 nox11_COMMENT=			(without X11)
 
-USES=		autoreconf gettext-runtime gnome libtool localbase \
+USES=		autoreconf cpe gettext-runtime gnome libtool localbase \
 		pathfix pkgconfig
 
+CPE_VENDOR=	vmware
+CPE_PRODUCT=	tools
 USE_GITHUB=	yes
 GH_ACCOUNT=	vmware
 USE_GNOME=	glib20
@@ -73,8 +74,16 @@ X11_USE=		GNOME=gdkpixbuf,gdkpixbuf2xlib,gtk30,gtkmm30 \
 X11_CONFIGURE_WITH=	gtk3 gtkmm3 x
 
 post-patch:
-	@${REINPLACE_CMD} -e "s@%%PREFIX%%@${PREFIX}@"\
-		${WRKSRC}/lib/guestApp/guestApp.c
+	@${REINPLACE_CMD} -e "s@%%PREFIX%%@${PREFIX}@" \
+		${WRKSRC}/Makefile.am \
+		${WRKSRC}/lib/guestApp/guestApp.c \
+		${WRKSRC}/lib/misc/codeset.c \
+		${WRKSRC}/scripts/common/vm-support \
+		${WRKSRC}/services/plugins/componentMgr/svtminion.sh \
+		${WRKSRC}/services/vmtoolsd/Makefile.am \
+		${WRKSRC}/vgauth/common/prefs.h \
+		${WRKSRC}/vgauth/service/Makefile.am \
+		${WRKSRC}/vmware-user-suid-wrapper/wrapper.h
 
 post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/vmware-tools/modules/drivers

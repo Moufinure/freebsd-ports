@@ -1,0 +1,22 @@
+-- Do not install the C++ headers (provided by misc/ezc3d) and do not require
+-- swig as a Python package (it is installed as a native tool).
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,7 +1,6 @@
+ [build-system]
+ requires = [
+     "scikit-build-core>=0.10",
+-    "swig",
+     "numpy",
+ ]
+ build-backend = "scikit_build_core.build"
+@@ -38,8 +37,5 @@
+ wheel.packages = ["ezc3d"]
+ wheel.exclude = ["include/**"]
+ 
+-[tool.scikit-build.wheel.force-include]
+-"include/ezc3d" = "${SKBUILD_DATA_DIR}/Include/ezc3d"
+-
+ [tool.cibuildwheel]
+ build-frontend = "build"

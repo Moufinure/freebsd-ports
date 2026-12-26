@@ -1,5 +1,5 @@
-TIMESTAMP = 1737571130
-SHA256 (go/sysutils_nerdctl/nerdctl-v2.0.3/v2.0.3.mod) = cb460ad9a26c30d0aed368b0c55a709bdc4101cb9385e718983ad2ad3b6ae17a
-SIZE (go/sysutils_nerdctl/nerdctl-v2.0.3/v2.0.3.mod) = 6834
-SHA256 (go/sysutils_nerdctl/nerdctl-v2.0.3/v2.0.3.zip) = 47da29b33931086873c6118eee5eedea868e7fc0f94cc469372b8904a19c17b3
-SIZE (go/sysutils_nerdctl/nerdctl-v2.0.3/v2.0.3.zip) = 1941598
+TIMESTAMP = 1798185867
+SHA256 (go/sysutils_nerdctl/containerd-nerdctl-v2.4.5_GH0/go.mod) = 572658d3b88e9563cf95c2a9c0d4ffc962ef71e009efe5e173b3fce57d5a4a00
+SIZE (go/sysutils_nerdctl/containerd-nerdctl-v2.4.5_GH0/go.mod) = 8370
+SHA256 (go/sysutils_nerdctl/containerd-nerdctl-v2.4.5_GH0/containerd-nerdctl-v2.4.5_GH0.tar.gz) = 1157930ec7738f56ad149a012a29b44dbd8a8fe6edd960e65f641a5d79966682
+SIZE (go/sysutils_nerdctl/containerd-nerdctl-v2.4.5_GH0/containerd-nerdctl-v2.4.5_GH0.tar.gz) = 1700922

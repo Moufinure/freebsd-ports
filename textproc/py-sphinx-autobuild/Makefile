@@ -1,5 +1,5 @@
 PORTNAME=	sphinx-autobuild
-PORTVERSION=	2024.10.3
+PORTVERSION=	2025.8.25
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -7,7 +7,7 @@ DISTNAME=	sphinx_autobuild-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Rebuild Sphinx documentation on changes, with hot reloading in the browser
-WWW=		https://github.com/executablebooks/sphinx-autobuild
+WWW=		https://github.com/sphinx-doc/sphinx-autobuild
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.rst

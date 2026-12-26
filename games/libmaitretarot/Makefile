@@ -1,6 +1,6 @@
 PORTNAME=	libmaitretarot
 PORTVERSION=	0.1.98
-PORTREVISION=	10
+PORTREVISION=	11
 CATEGORIES=	games
 MASTER_SITES=	SAVANNAH/maitretarot
 
@@ -8,7 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Core library of MaitreTarot, a Tarot card game
 WWW=		https://www.nongnu.org/maitretarot/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 GNU_CONFIGURE=	yes
 USES=		gnome libtool pkgconfig tar:bzip2

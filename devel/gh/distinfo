@@ -1,5 +1,5 @@
-TIMESTAMP = 1749416702
-SHA256 (go/devel_gh/gh-v2.74.0/v2.74.0.mod) = 080041a0fbdc1db88e3095b2c827603188fbf96a92badbccb7be23b79deb303b
-SIZE (go/devel_gh/gh-v2.74.0/v2.74.0.mod) = 9326
-SHA256 (go/devel_gh/gh-v2.74.0/v2.74.0.zip) = dc0238a6baaed2725d5be738d736fe0d2b2f8296cc73d48feb2f8ac4cead49e3
-SIZE (go/devel_gh/gh-v2.74.0/v2.74.0.zip) = 13656631
+TIMESTAMP = 1793415930
+SHA256 (go/devel_gh/gh-v2.103.3/v2.103.3.mod) = db11ba3547fe6420c763b5fb208bb5e41a44598895f94481be01ea967fc421e2
+SIZE (go/devel_gh/gh-v2.103.3/v2.103.3.mod) = 8753
+SHA256 (go/devel_gh/gh-v2.103.3/v2.103.3.zip) = 4aaa8347ba4f0463a9b08005198ce15d4eefee34e5bba5691e70fb386ace178a
+SIZE (go/devel_gh/gh-v2.103.3/v2.103.3.zip) = 16364054

@@ -1,5 +1,5 @@
 PORTNAME=	MetaCPAN-Client
-PORTVERSION=	2.033000
+PORTVERSION=	2.045000
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:MICKEY
@@ -11,7 +11,7 @@ WWW=		https://metacpan.org/release/MetaCPAN-Client
 
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-IO-Socket-SSL>=1.42:security/p5-IO-Socket-SSL \
@@ -19,7 +19,6 @@ RUN_DEPENDS=	p5-IO-Socket-SSL>=1.42:security/p5-IO-Socket-SSL \
 		p5-Moo>=0:devel/p5-Moo \
 		p5-Net-SSLeay>=1.49:security/p5-Net-SSLeay \
 		p5-Ref-Util>=0:devel/p5-Ref-Util \
-		p5-Safe-Isa>=0:devel/p5-Safe-Isa \
 		p5-Type-Tiny>=0:devel/p5-Type-Tiny \
 		p5-URI>=0:net/p5-URI
 TEST_DEPENDS=	p5-LWP-Protocol-https>=0:www/p5-LWP-Protocol-https \

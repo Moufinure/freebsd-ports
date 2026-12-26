@@ -1,5 +1,5 @@
 PORTNAME=	linuxsampler
-DISTVERSION=	2.4.0
+DISTVERSION=	2.5.0
 CATEGORIES=	audio
 MASTER_SITES=	https://download.linuxsampler.org/packages/
 
@@ -10,16 +10,16 @@ WWW=		https://www.linuxsampler.org/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-ONLY_FOR_ARCHS=	amd64 i386
+ONLY_FOR_ARCHS=	amd64 i386 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	not yet ported to this architecture
 
 BUILD_DEPENDS=	lv2>0:audio/lv2 \
 		p5-XML-Parser>0:textproc/p5-XML-Parser
 LIB_DEPENDS=	libgig.so:audio/libgig \
 		libsndfile.so:audio/libsndfile \
-		libuuid.so:misc/e2fsprogs-libuuid
+		libuuid.so:misc/libuuid
 
-USES=		bison compiler:c++14-lang gmake libtool localbase pathfix perl5 \
+USES=		bison compiler:c++14-lang gmake libtool localbase perl5 \
 		pkgconfig sqlite:3 tar:bzip2 shebangfix
 USE_LDCONFIG=	${PREFIX}/lib/linuxsampler
 USE_PERL5=	build

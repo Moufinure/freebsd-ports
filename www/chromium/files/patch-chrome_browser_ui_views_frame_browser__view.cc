@@ -1,20 +1,20 @@
---- chrome/browser/ui/views/frame/browser_view.cc.orig	2025-06-17 06:32:04 UTC
+--- chrome/browser/ui/views/frame/browser_view.cc.orig	2026-12-22 13:31:19 UTC
 +++ chrome/browser/ui/views/frame/browser_view.cc
-@@ -2635,7 +2635,7 @@ void BrowserView::ToolbarSizeChanged(bool is_animating
+@@ -1772,7 +1772,7 @@ void BrowserView::Activate() {
+     }
+   }
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // Ozone platform windows ignore activation requests while unmapped, so
+   // activating a window that was never shown would leave the previously active
+   // window active. Show the window instead, which also activates it. This
+@@ -2549,7 +2549,7 @@ void BrowserView::ToolbarSizeChanged(bool is_animating
  }
  
  void BrowserView::TabDraggingStatusChanged(bool is_dragging) {
 -#if !BUILDFLAG(IS_LINUX)
 +#if !BUILDFLAG(IS_LINUX) && !BUILDFLAG(IS_BSD)
-   GetContentsWebView()->SetFastResize(is_dragging);
-   if (multi_contents_view_) {
-     multi_contents_view_->GetInactiveContentsView()->SetFastResize(is_dragging);
-@@ -5964,7 +5964,7 @@ void BrowserView::MaybeShowProfileSwitchIPH() {
- }
+   UpdateFastResizeForContentViews(is_dragging);
  
- void BrowserView::MaybeShowSupervisedUserProfileSignInIPH() {
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   if (!ShouldShowAvatarToolbarIPH()) {
-     return;
-   }
+   if (!is_dragging) {

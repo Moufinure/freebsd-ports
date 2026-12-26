@@ -1,6 +1,6 @@
---- base/process/process_metrics_unittest.cc.orig	2025-04-04 08:52:13 UTC
+--- base/process/process_metrics_unittest.cc.orig	2026-12-22 13:31:19 UTC
 +++ base/process/process_metrics_unittest.cc
-@@ -61,7 +61,8 @@
+@@ -58,7 +58,8 @@
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || \

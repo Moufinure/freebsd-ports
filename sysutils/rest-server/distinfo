@@ -1,5 +1,5 @@
-TIMESTAMP = 1740403192
-SHA256 (go/sysutils_rest-server/rest-server-v0.13.0/v0.13.0.mod) = 8232d9f5a821ee7eb63505781e4f8c760d8027d598f13bb8688178878f2f479f
-SIZE (go/sysutils_rest-server/rest-server-v0.13.0/v0.13.0.mod) = 936
-SHA256 (go/sysutils_rest-server/rest-server-v0.13.0/v0.13.0.zip) = e257a8e2832cb10a3f661c4a409fb735ca0577299415ec622837a389c7aa09d0
-SIZE (go/sysutils_rest-server/rest-server-v0.13.0/v0.13.0.zip) = 291281
+TIMESTAMP = 1797481227
+SHA256 (go/sysutils_rest-server/rest-server-v0.15.0/v0.15.0.mod) = f35b540b3ce4d756988902f40d6a353eb7ca52995d461e4b3f47ad64acf60e64
+SIZE (go/sysutils_rest-server/rest-server-v0.15.0/v0.15.0.mod) = 945
+SHA256 (go/sysutils_rest-server/rest-server-v0.15.0/v0.15.0.zip) = 8d979a0aebcd3487270d21a3d34a650d3ce273229c8c5ee398e78ecfb9bca22d
+SIZE (go/sysutils_rest-server/rest-server-v0.15.0/v0.15.0.zip) = 313437

@@ -1,15 +1,14 @@
 PORTNAME=	xorg-docs
-PORTVERSION=	1.7.2
-PORTREVISION=	1
+DISTVERSION=	1.7.4
 PORTEPOCH=	1
 CATEGORIES=	x11
 
 MAINTAINER=	x11@FreeBSD.org
 COMMENT=	X.org documentation files
-
-CONFIGURE_ARGS+=	--without-xmlto --without-fop --disable-specs
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
+WWW=		https://gitlab.freedesktop.org/xorg/doc/xorg-docs
 
 USES=		xorg-cat:doc
+
+CONFIGURE_ARGS+=	--without-xmlto --without-fop
 
 .include <bsd.port.mk>

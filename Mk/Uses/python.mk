@@ -16,20 +16,19 @@
 #
 #		Examples:
 #
-#			USES=python:2.7		# Supports Python 2.7 Only
-#			USES=python:3.9+	# Supports Python 3.9 or later
-#			USES=python:3.9-3.10	# Supports Python 3.9 to 3.10
-#			USES=python:-3.9	# Supports Python up to 3.9
-#			USES=python		# Supports 3.9+
+#			USES=python:3.11+	# Supports Python 3.11 or later
+#			USES=python:3.11-3.12	# Supports Python 3.11 to 3.12
+#			USES=python:-3.11	# Supports Python up to 3.11
+#			USES=python		# Supports 3.11+
 #
 # NOTE:	<version-spec> should be as specific as possible, matching the versions
 #	upstream declares support for, without being incorrect. In particular,
-#	USES=python *without* a <version-spec> means 3.9+,
+#	USES=python *without* a <version-spec> means 3.11+,
 #	including unreleased versions, which is probably incorrect.
 #
 #	Not specifying a <version-spec> should only be used when a more specific
 #	<version-spec> cannot be specified due to syntax limitations, for
-#	example: 2.7,3.9-3.10, but even in this case, X.Y+ (2.7+), or -X.Y (-3.9)
+#	example: 3.11-3.12, but even in this case, X.Y+ or -X.Y (-3.11)
 #	is preferred and likely more correct.
 #
 # patch		Python is needed at patch time. Adds dependency to PATCH_DEPENDS.
@@ -50,7 +49,7 @@
 # Exported variables:
 #
 # PYTHON_VERSION	- The chosen Python interpreter including the version,
-#			  e.g. python2.7, python3.9, etc.
+#			  e.g. python3.11, etc.
 #
 # Variables, which can be set by the port:
 #
@@ -80,7 +79,7 @@
 #
 #			  are linked from the prefixed version to the
 #			  prefix-less original name, e.g.
-#			  bin/foo-2.7 --> bin/foo.
+#			  bin/foo-3.11 --> bin/foo.
 #
 #	cryptography_build
 #			- Depend on security/cryptography at build-time.
@@ -96,13 +95,7 @@
 #
 #	cython_test	- Depend on lang/cython for tests.
 #
-#	cython3		- Depend on lang/cython3 at build-time.
-#
-#	cython3_run	- Depend on lang/cython3 at run-time.
-#
-#	cython3_test	- Depend on lang/cython3 for tests.
-#
-#	flavors		- Force creation of flavors for Python 2 and 3 default
+#	flavors		- Force creation of flavors for Python 3 default
 #			  versions, where applicable.
 #
 #	noflavors	- Disable automatic creation of flavors if they would
@@ -118,6 +111,9 @@
 #
 #	distutils	- Use distutils as do-configure, do-build and
 #			  do-install targets. implies flavors.
+#
+#			  Deprecated in favour of pep517, functionality to be
+#			  removed in a future setuptools.
 #
 #	pep517		- Follow the PEP-517 standard to build and install wheels
 #			  as do-build and do-install targets. implies flavors.
@@ -143,8 +139,6 @@
 #	nose2		- Run tests with nose2 (devel/py-nose2)
 #
 #	pytest		- Run tests with latest pytest (devel/py-pytest)
-#
-#	pytest4		- Run tests with pytest 4.x (devel/py-pytest4)
 #
 #	unittest	- Run tests with unittest
 #
@@ -229,10 +223,10 @@
 # PYTHON_PORTSDIR	- The port directory of the chosen Python interpreter
 #
 # PYTHON_REL		- The release number of the chosen Python interpreter
-#			  without dots, e.g. 20706, 30901, ...
+#			  without dots, e.g. 31114, ...
 #
 # PYTHON_SUFFIX		- The major-minor release number of the chosen Python
-#			  interpreter without dots, e.g. 27, 38, ...
+#			  interpreter without dots, e.g. 311, ...
 #			  Used for prefixes and suffixes.
 #
 # PYTHON_BASESUFFIX	- PYTHON_SUFFIX without the threaded ABI flag.
@@ -251,10 +245,10 @@
 #			  .cpython-313td, ...
 #
 # PYTHON_MAJOR_VER	- The major release version of the chosen Python
-#			  interpreter, e.g. 2, 3, ...
+#			  interpreter, e.g. 3, ...
 #
 # PYTHON_VER		- The major-minor release version of the chosen Python
-#			  interpreter, e.g. 2.7, 3.9, ...
+#			  interpreter, e.g. 3.12, ...
 #
 # PYTHON_BASEVER	- PYTHON_VER without the threaded ABI flag.
 #
@@ -309,11 +303,6 @@
 # where PYTHON_INCLUDEDIR, PYTHON_LIBDIR and PYTHON_SITELIBDIR have their PREFIX
 # stripped for PLIST_SUB.
 #
-# PYTHON2 and PYTHON3 will also be set according to the Python version:
-#
-#	PYTHON2="" PYTHON3="@comment " for Python 2.x
-#	PYTHON2="@comment " PYTHON3="" for Python 3.x
-#
 # PYDISTUTILS_INSTALLNOSINGLE
 #			- Deprecated without replacement
 #
@@ -321,13 +310,15 @@
 #
 # PY_SETUPTOOLS			- setuptools port based on USE_PYTHON=distutils
 # PYGAME			- pygame port
-# PYNUMPY			- NumPy port
 # PY_MERCURIAL			- mercurial port, PKGNAME varies based on default
 #				  Python version
 # PY_BOOST			- Boost Python libraries port
 #
 # The following variables may be set by the user:
 #
+# PYTHON_DISABLE_BYTECODE	- Disable compiling and including bytecode in the
+#				  resulting package. To take effect with existing
+#				  packages, rebuilds are required.
 # PYTEST_ENABLE_ALL_TESTS	- Enable tests skipped by PYTEST_BROKEN_TESTS
 #				  and PYTEST_IGNORED_TESTS.
 # PYTEST_ENABLE_BROKEN_TESTS	- Enable tests skipped by PYTEST_BROKEN_TESTS.
@@ -343,8 +334,8 @@ ZEROREGS_UNSAFE=	yes
 # What Python version and what Python interpreters are currently supported?
 # When adding a version, please keep the comment in
 # Mk/bsd.default-versions.mk in sync.
-_PYTHON_VERSIONS=		3.11 3.12 3.10 3.9 2.7 # preferred first
-_PYTHON_PORTBRANCH=		3.11		# ${_PYTHON_VERSIONS:[1]}
+_PYTHON_VERSIONS=		3.12 3.13 3.13t 3.14 3.14t 3.11 3.15 # preferred first
+_PYTHON_PORTBRANCH=		3.12		# ${_PYTHON_VERSIONS:[1]}
 _PYTHON_BASECMD=		${LOCALBASE}/bin/python
 _PYTHON_RELPORTDIR=		lang/python
 
@@ -358,9 +349,6 @@ _VALID_PYTHON_FEATURES=	allflavors \
 			cython \
 			cython_run \
 			cython_test \
-			cython3 \
-			cython3_run \
-			cython3_test \
 			distutils \
 			flavors \
 			noegginfo \
@@ -371,7 +359,6 @@ _VALID_PYTHON_FEATURES=	allflavors \
 			pep517 \
 			py3kplist \
 			pytest \
-			pytest4 \
 			pythonprefix \
 			unittest \
 			unittest2
@@ -389,9 +376,6 @@ IGNORE=	uses unknown USE_PYTHON features: ${_INVALID_PYTHON_FEATURES}
 .  for var in ${USE_PYTHON}
 _PYTHON_FEATURE_${var:C/=.*$//:tu}=	${var:C/.*=//:S/,/ /g}
 .  endfor
-.  if defined(_PYTHON_FEATURE_PYTEST) && defined(_PYTHON_FEATURE_PYTEST4)
-IGNORE=		uses either USE_PYTHON=pytest or USE_PYTHON=pytest4, not both of them
-.  endif
 
 # distutils automatically generates flavors depending on the supported
 # versions.
@@ -445,18 +429,14 @@ _PYTHON_RUN_DEP=	yes
 _PYTHON_TEST_DEP=	yes
 .  endif
 
-.  if ${_PYTHON_ARGS} == 2.7
-DEV_WARNING+=		"lang/python27 reached End of Life and will be removed somewhere in the future, please convert to a modern version of python"
-.  elif ${_PYTHON_ARGS} == 2
-DEV_ERROR+=		"USES=python:2 is no longer supported, use USES=python:2.7"
-.  elif ${_PYTHON_ARGS} == 3
-DEV_ERROR+=		"USES=python:3 is no longer supported, use USES=python:3.9+ or an appropriate version range"
-.  endif  # ${_PYTHON_ARGS} == 2.7
+.  if ${_PYTHON_ARGS} == 3
+DEV_ERROR+=		"USES=python:3 is no longer supported, use USES=python:3.11+ or an appropriate version range"
+.  endif
 
 _PYTHON_VERSION:=	${PYTHON_DEFAULT}
 
 .  if empty(_PYTHON_ARGS)
-_PYTHON_ARGS=	3.9+
+_PYTHON_ARGS=	3.11+
 .  endif
 
 # Validate Python version whether it meets the version restriction.
@@ -488,7 +468,7 @@ _PYTHON_VERSION_NONSUPPORTED=	${_PYTHON_VERSION_MAXIMUM} at most
 # If we have an unsupported version of Python, try another.
 .  if defined(_PYTHON_VERSION_NONSUPPORTED)
 .undef _PYTHON_VERSION
-.    for ver in ${PYTHON_DEFAULT} ${PYTHON2_DEFAULT} ${_PYTHON_VERSIONS}
+.    for ver in ${PYTHON_DEFAULT} ${_PYTHON_VERSIONS}
 __VER=		${ver}
 .      if !defined(_PYTHON_VERSION) && \
 	!(!empty(_PYTHON_VERSION_MINIMUM) && ( \
@@ -506,7 +486,7 @@ IGNORE=		needs an unsupported version of Python
 # Automatically generates FLAVORS if empty
 .  if empty(FLAVORS) && defined(_PYTHON_FEATURE_FLAVORS)
 .  undef _VALID_PYTHON_VERSIONS
-.    for ver in ${PYTHON_DEFAULT} ${PYTHON2_DEFAULT} ${_PYTHON_VERSIONS}
+.    for ver in ${PYTHON_DEFAULT} ${_PYTHON_VERSIONS}
 __VER=		${ver}
 .      if !(!empty(_PYTHON_VERSION_MINIMUM) && ( \
 		${__VER:${_VC}:S/t$//} < ${_PYTHON_VERSION_MINIMUM:${_VC}:S/t$//})) && \
@@ -528,7 +508,7 @@ _ALL_PYTHON_FLAVORS=	${_PYTHON_VERSIONS:S/.//:S/^/py/}
 .    if defined(BUILD_ALL_PYTHON_FLAVORS) || defined(_PYTHON_FEATURE_ALLFLAVORS)
 FLAVORS=	${_ALL_PYTHON_FLAVORS}
 .    else
-.      for _v in ${PYTHON_DEFAULT} ${PYTHON2_DEFAULT}
+.      for _v in ${PYTHON_DEFAULT}
 _f=	py${_v:S/.//}
 .        if ${_ALL_PYTHON_FLAVORS:M${_f}} && !${FLAVORS:M${_f}}
 .          if !empty(FLAVORS)
@@ -544,7 +524,7 @@ FLAVOR=	${FLAVORS:[1]}
 .    endif
 .  endif
 
-.  if ${FLAVOR:Mpy[23][0-9]}${FLAVOR:Mpy[23][1-9][0-9]}${FLAVOR:Mpy31[3-9]t}
+.  if ${FLAVOR:Mpy3[0-9]}${FLAVOR:Mpy3[1-9][0-9]}${FLAVOR:Mpy31[3-9]t}
 _PYTHON_VERSION=	${FLAVOR:S/py//:C/(.)/\1./}
 .  endif
 
@@ -558,7 +538,7 @@ PKGNAMESUFFIX=	${PYTHON_PKGNAMESUFFIX}
 # To avoid having dependencies with @ and empty flavor:
 # _PYTHON_VERSION is either set by (first that matches):
 # - If using Python flavors, from the current Python flavor
-# - If using a version restriction (USES=python:3.9+), from the first
+# - If using a version restriction (USES=python:3.11+), from the first
 #   acceptable default Python version.
 # - From PYTHON_DEFAULT
 PY_FLAVOR=	py${_PYTHON_VERSION:S/.//}
@@ -586,23 +566,12 @@ PYTHON_REL=	${PYTHON_DISTVERSION:C/^([0-9]+\.[0-9]+\.[0-9]+).*/\1/:C/\.([0-9])$/
 
 # Might be overridden by calling ports
 PYTHON_CMD?=		${_PYTHON_BASECMD}${_PYTHON_VERSION}
-.  if ${PYTHON_MAJOR_VER} > 2
-.    if exists(${PYTHON_CMD}-config)
+.  if exists(${PYTHON_CMD}-config)
 PYTHON_ABIVER!=		${PYTHON_CMD}-config --abiflags
-.    endif
 .  endif
 
-.  if ${PYTHON_REL} >= 30807
 PYTHON_TAG=	.cpython-${PYTHON_BASESUFFIX}
 PYTHON_SOABI=	.cpython-${PYTHON_SUFFIX}
-.  else
-PYTHON_TAG=	# empty
-PYTHON_SOABI=	# empty
-.  endif
-
-.  if ${PYTHON_MAJOR_VER} < 3
-DEPRECATED?=	Uses Python 2.7 which is EOLed upstream
-.  endif
 
 .  if !defined(PYTHONBASE)
 PYTHONBASE!=	(${PYTHON_CMD} -c 'import sys; print(sys.prefix)' \
@@ -612,7 +581,11 @@ _EXPORTED_VARS+=	PYTHONBASE
 
 PYTHON_INCLUDEDIR=	${PYTHONBASE}/include/python${_PYTHON_VERSION}${PYTHON_ABIVER}
 PYTHON_LIBDIR=		${PYTHONBASE}/lib/python${_PYTHON_VERSION}
+.  if ${PYTHON_REL} >= 31400
+PYTHON_PLATFORM=	${OPSYS:tl}
+.  else
 PYTHON_PLATFORM=	${OPSYS:tl}${OSREL:C/\.[0-9.]*//}
+.  endif
 PYTHON_SITELIBDIR=	${PYTHON_LIBDIR}/site-packages
 PYTHON_PKGNAMEPREFIX=	py${PYTHON_SUFFIX}-
 PYTHON_PKGNAMESUFFIX=	-py${PYTHON_SUFFIX}
@@ -639,7 +612,7 @@ _PYTHONPKGLIST=	${WRKDIR}/.PLIST.pymodtmp
 
 # cryptography* support
 .  if ${PYCRYPTOGRAPHY_DEFAULT} == rust
-CRYPTOGRAPHY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cryptography>=44.0.3,1:security/py-cryptography@${PY_FLAVOR}
+CRYPTOGRAPHY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cryptography>=50.0.2,1<52,1:security/py-cryptography@${PY_FLAVOR}
 .  else
 CRYPTOGRAPHY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cryptography-legacy>=3.4.8_3,1:security/py-cryptography-legacy@${PY_FLAVOR}
 .  endif
@@ -656,35 +629,24 @@ RUN_DEPENDS+=	${CRYPTOGRAPHY_DEPENDS}
 TEST_DEPENDS+=	${CRYPTOGRAPHY_DEPENDS}
 .  endif
 
-# cython* support
+# cython support
+CYTHON_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cython>=3.2.9:lang/cython@${PY_FLAVOR}
 
 .  if defined(_PYTHON_FEATURE_CYTHON)
-BUILD_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython>=0.29.37<3:lang/cython@${PY_FLAVOR}
+BUILD_DEPENDS+=	${CYTHON_DEPENDS}
 .  endif
 
 .  if defined(_PYTHON_FEATURE_CYTHON_RUN)
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython>=0.29.37<3:lang/cython@${PY_FLAVOR}
+RUN_DEPENDS+=	${CYTHON_DEPENDS}
 .  endif
 
 .  if defined(_PYTHON_FEATURE_CYTHON_TEST)
-TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython>=0.29.37<3:lang/cython@${PY_FLAVOR}
-.  endif
-
-.  if defined(_PYTHON_FEATURE_CYTHON3)
-BUILD_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython3>=3.0.12<3.1:lang/cython3@${PY_FLAVOR}
-.  endif
-
-.  if defined(_PYTHON_FEATURE_CYTHON3_RUN)
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython3>=3.0.12<3.1:lang/cython3@${PY_FLAVOR}
-.  endif
-
-.  if defined(_PYTHON_FEATURE_CYTHON3_TEST)
-TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}cython3>=3.0.12<3.1:lang/cython3@${PY_FLAVOR}
+TEST_DEPENDS+=	${CYTHON_DEPENDS}
 .  endif
 
 .  if defined(_PYTHON_FEATURE_CONCURRENT)
-.    if !defined(_PYTHON_FEATURE_FLAVORS) && (${_PYTHON_VERSION_MINIMUM:M3*} || ${_PYTHON_VERSION_MAXIMUM:M2*})
-DEV_WARNING+=	"USE_PYTHON=concurrent when only one of Python 2 or 3 is supported AND not using flavors does not make any sense"
+.    if !defined(_PYTHON_FEATURE_FLAVORS)
+DEV_WARNING+=	"USE_PYTHON=concurrent when only Python 3 is supported AND not using flavors does not make any sense"
 .    endif
 _USES_POST+=		uniquefiles:dirs
 .    if defined(_PYTHON_FEATURE_FLAVORS) && ${FLAVOR} == ${FLAVORS:[1]}
@@ -714,20 +676,12 @@ UNIQUE_FIND_SUFFIX_MAN_FILES+=	${_UNIQUE_FIND_SUFFIX_FILES} | \
 _CURRENTPORT:=	${PKGNAMEPREFIX}${PORTNAME}${PKGNAMESUFFIX}
 .  if defined(_PYTHON_FEATURE_DISTUTILS) && \
 	${_CURRENTPORT} != ${PYTHON_PKGNAMEPREFIX}setuptools && \
-	${_CURRENTPORT} != ${PYTHON_PKGNAMEPREFIX}setuptools58 && \
-	${_CURRENTPORT} != ${PYTHON_PKGNAMEPREFIX}setuptools44
-.    if ${PYTHON_VER} == 2.7
-BUILD_DEPENDS+=		${PYTHON_PKGNAMEPREFIX}setuptools44>0:devel/py-setuptools44@${PY_FLAVOR}
-RUN_DEPENDS+=		${PYTHON_PKGNAMEPREFIX}setuptools44>0:devel/py-setuptools44@${PY_FLAVOR}
-.    else
+	${_CURRENTPORT} != ${PYTHON_PKGNAMEPREFIX}setuptools58
+DEV_WARNING+=		"USE_PYTHON=distutils is deprecated, setup.py as a command line tool is deprecated and the ability to use it as such will be removed in a future setuptools. As setup.py is still a valid configuration file for setuptools, please migrate to USE_PYTHON=pep517 with setuptools in BUILD_DEPENDS."
 BUILD_DEPENDS+=		${PYTHON_PKGNAMEPREFIX}setuptools>=63.1.0:devel/py-setuptools@${PY_FLAVOR}
-.    endif
 .  endif
 
 .  if defined(_PYTHON_FEATURE_PEP517)
-.    if ${PYTHON_MAJOR_VER} < 3
-DEV_ERROR+=		"USES=python:2.7 is incompatible with USE_PYTHON=pep517"
-.    endif
 .    if defined(_PYTHON_FEATURE_DISTUTILS)
 DEV_ERROR+=		"USE_PYTHON=distutils is incompatible with USE_PYTHON=pep517"
 .    endif
@@ -747,7 +701,11 @@ PYDISTUTILS_SETUP?=	-c \
 	exec(compile(open(__file__, 'rb').read().replace(b'\\r\\n', b'\\n'), __file__, 'exec'))"
 PYDISTUTILS_CONFIGUREARGS?=	# empty
 PYDISTUTILS_BUILDARGS?=		# empty
+.  if defined(PYTHON_DISABLE_BYTECODE)
+PYDISTUTILS_INSTALLARGS?=	--no-compile -O1 --prefix=${PREFIX}
+.  else
 PYDISTUTILS_INSTALLARGS?=	-c -O1 --prefix=${PREFIX}
+.  endif
 .  if defined(_PYTHON_FEATURE_DISTUTILS)
 .    if !defined(PYDISTUTILS_INSTALLNOSINGLE)
 PYDISTUTILS_INSTALLARGS+=	--single-version-externally-managed
@@ -765,7 +723,11 @@ PYDISTUTILS_EGGINFODIR?=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
 # PEP-517 support
 PEP517_BUILD_CMD?=	${PYTHON_CMD} -m build --no-isolation --wheel ${PEP517_BUILD_CONFIG_SETTING}
 PEP517_BUILD_DEPEND?=	${PYTHON_PKGNAMEPREFIX}build>=0:devel/py-build@${PY_FLAVOR}
+.  if defined(PYTHON_DISABLE_BYTECODE)
+PEP517_INSTALL_CMD?=	${PYTHON_CMD} -m installer --destdir ${STAGEDIR} --no-compile-bytecode --prefix ${PREFIX} ${BUILD_WRKSRC}/dist/${PORTNAME:tl:C|[-_]+|_|g}-${DISTVERSION}*.whl
+.  else
 PEP517_INSTALL_CMD?=	${PYTHON_CMD} -m installer --destdir ${STAGEDIR} --prefix ${PREFIX} ${BUILD_WRKSRC}/dist/${PORTNAME:C|[-_]+|_|g}-${DISTVERSION}*.whl
+.  endif
 PEP517_INSTALL_DEPEND?=	${PYTHON_PKGNAMEPREFIX}installer>=0:devel/py-installer@${PY_FLAVOR}
 
 # nose support
@@ -781,10 +743,6 @@ TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}nose2>=0:devel/py-nose2@${PY_FLAVOR}
 # pytest support
 .  if defined(_PYTHON_FEATURE_PYTEST)
 TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}pytest>=7,1:devel/py-pytest@${PY_FLAVOR}
-.  elif defined(_PYTHON_FEATURE_PYTEST4)
-TEST_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}pytest4>=4.6,1:devel/py-pytest4@${PY_FLAVOR}
-.  endif
-.  if defined(_PYTHON_FEATURE_PYTEST) || defined(_PYTHON_FEATURE_PYTEST4)
 PYTEST_BROKEN_TESTS?=	# empty
 PYTEST_IGNORED_TESTS?=	# empty
 _PYTEST_SKIPPED_TESTS?=	# empty
@@ -797,7 +755,7 @@ _PYTEST_SKIPPED_TESTS+=	${PYTEST_IGNORED_TESTS}
 .      endif
 .    endif # !defined(PYTEST_ENABLE_ALL_TESTS)
 _PYTEST_FILTER_EXPRESSION=	${_PYTEST_SKIPPED_TESTS:C/^(.)/and not \1/:tW:C/^and //}
-.  endif # defined(_PYTHON_FEATURE_PYTEST) || defined(_PYTHON_FEATURE_PYTEST4)
+.  endif # defined(_PYTHON_FEATURE_PYTEST)
 
 # unittest2 support
 .  if defined(_PYTHON_FEATURE_UNITTEST2)
@@ -834,8 +792,8 @@ add-plist-pymod:
 		${_PYTHONPKGLIST} | ${SORT} >> ${TMPPLIST}
 
 .  else
-.    if ${PYTHON_REL} >= 30200 && defined(_PYTHON_FEATURE_PY3KPLIST)
-# When Python version is 3.2+ we rewrite all the filenames
+.    if defined(_PYTHON_FEATURE_PY3KPLIST)
+# We rewrite all the filenames
 # of TMPPLIST that end with .py[co], so that they conform
 # to PEP 3147 (see https://www.python.org/dev/peps/pep-3147/)
 _PYMAGICTAG=		${PYTHON_CMD} -c 'import sys; print(sys.implementation.cache_tag)'
@@ -850,7 +808,7 @@ add-plist-python:
 		pc="__pycache__" mt="$$(${_PYMAGICTAG})" pyo="opt-1.pyc" \
 		${TMPPLIST} > ${TMPPLIST}.pyc_tmp
 	@${MV} ${TMPPLIST}.pyc_tmp ${TMPPLIST}
-.    endif # ${PYTHON_REL} >= 30200 && defined(_PYTHON_FEATURE_PY3KPLIST)
+.    endif # defined(_PYTHON_FEATURE_PY3KPLIST)
 .  endif # defined(_PYTHON_FEATURE_AUTOPLIST) && (defined(_PYTHON_FEATURE_DISTUTILS) || defined(_PYTHON_FEATURE_PEP517))
 
 # Fix for programs that build python from a GNU auto* environment
@@ -864,29 +822,20 @@ CMAKE_ARGS+=	-DPython${PYTHON_MAJOR_VER}_EXECUTABLE:FILEPATH="${PYTHON_CMD}"
 
 # Python 3rd-party modules
 PYGAME=		${PYTHON_PKGNAMEPREFIX}game>0:devel/py-game@${PY_FLAVOR}
-PYNUMPY=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16,1<1.27,1:math/py-numpy@${PY_FLAVOR}
 
 .  if defined(_PYTHON_FEATURE_DISTUTILS)
-.    if ${PYTHON_MAJOR_VER} < 3
-PY_SETUPTOOLS=	${PYTHON_PKGNAMEPREFIX}setuptools44>0:devel/py-setuptools44@${PY_FLAVOR}
-.    else
 #PY_SETUPTOOLS=	${PYTHON_PKGNAMEPREFIX}setuptools58>0:devel/py-setuptools58@${PY_FLAVOR}
 PY_SETUPTOOLS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR}
-.    endif
 .  else
 PY_SETUPTOOLS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR}
 .  endif
 
 # Common Python modules that can be needed but only for some versions of Python.
-.  if ${PYTHON_REL} < 31100
-PY_EXCEPTIONGROUP=	${PYTHON_PKGNAMEPREFIX}exceptiongroup>=1.1.1:devel/py-exceptiongroup@${PY_FLAVOR}
-PY_TOMLI=	${PYTHON_PKGNAMEPREFIX}tomli>=2.0.2<3:textproc/py-tomli@${PY_FLAVOR}
-PY_TYPING_EXTENSIONS=	${PYTHON_PKGNAMEPREFIX}typing-extensions>0:devel/py-typing-extensions@${PY_FLAVOR}
+.  if ${PYTHON_REL} < 31400
+PY_BACKPORTS.ZSTD=	${PYTHON_PKGNAMEPREFIX}backports.zstd>=1.0.0:devel/py-backports.zstd@${PY_FLAVOR}
 .  endif
 
-.  if ${PYTHON_REL} >= 30000
 PY_PILLOW=	${PYTHON_PKGNAMEPREFIX}pillow>=7.0.0:graphics/py-pillow@${PY_FLAVOR}
-.  endif
 
 .  if ${PYTHON_VER} != ${PYTHON_DEFAULT}
 PY_MERCURIAL=	${PYTHON_PKGNAMEPREFIX}mercurial>=5.9:devel/mercurial@${PY_FLAVOR}
@@ -937,13 +886,6 @@ PLIST_SUB+=	PYTHON_INCLUDEDIR=${PYTHONPREFIX_INCLUDEDIR:S;${PREFIX}/;;} \
 		PYTHON_VER=${PYTHON_VER} \
 		PYTHON_BASEVER=${PYTHON_BASEVER} \
 		PYTHON_VERSION=${PYTHON_VERSION}
-.  if ${PYTHON_MAJOR_VER} < 3
-SUB_LIST+=	PYTHON2="" PYTHON3="@comment "
-PLIST_SUB+=	PYTHON2="" PYTHON3="@comment "
-.  else
-SUB_LIST+=	PYTHON2="@comment " PYTHON3=""
-PLIST_SUB+=	PYTHON2="@comment " PYTHON3=""
-.  endif
 
 _USES_POST+=	python
 .endif # _INCLUDE_USES_PYTHON_MK
@@ -958,7 +900,12 @@ PYDISTUTILS_INSTALL_TARGET?=	install
 
 .  if defined(_PYTHON_FEATURE_DISTUTILS)
 LDSHARED?=	${CC} -shared
-MAKE_ENV+=	LDSHARED="${LDSHARED}" PYTHONDONTWRITEBYTECODE= PYTHONOPTIMIZE=
+MAKE_ENV+=	LDSHARED="${LDSHARED}"
+.    if defined(PYTHON_DISABLE_BYTECODE)
+MAKE_ENV+=	PYTHONDONTWRITEBYTECODE=y
+.    else
+MAKE_ENV+=	PYTHONDONTWRITEBYTECODE= PYTHONOPTIMIZE=
+.    endif
 
 .    if !target(do-configure) && !defined(HAS_CONFIGURE) && !defined(GNU_CONFIGURE)
 do-configure:
@@ -1031,12 +978,12 @@ do-test:
 .    endif
 .  endif # defined(_PYTHON_FEATURE_NOSE2)
 
-.  if defined(_PYTHON_FEATURE_PYTEST) || defined(_PYTHON_FEATURE_PYTEST4)
+.  if defined(_PYTHON_FEATURE_PYTEST)
 .    if !target(do-test)
 do-test:
 	cd ${TEST_WRKSRC} && ${SETENVI} ${WRK_ENV} ${TEST_ENV} ${PYTHON_CMD} -m pytest -k '${_PYTEST_FILTER_EXPRESSION}' -rs -v -o addopts= ${TEST_ARGS:NDESTDIR=*}
 .    endif
-.  endif # defined(_PYTHON_FEATURE_PYTEST) || defined(_PYTHON_FEATURE_PYTEST4)
+.  endif # defined(_PYTHON_FEATURE_PYTEST)
 
 .  if defined(_PYTHON_FEATURE_UNITTEST)
 .    if !target(do-test)

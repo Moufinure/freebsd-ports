@@ -1,5 +1,5 @@
-TIMESTAMP = 1745177916
-SHA256 (go/net_wgcf/wgcf-v2.2.26/v2.2.26.mod) = f0b04dce43290a7e3fc1a926f6577ad865600a566d13c4dbc0bc9383b9c34d78
-SIZE (go/net_wgcf/wgcf-v2.2.26/v2.2.26.mod) = 1637
-SHA256 (go/net_wgcf/wgcf-v2.2.26/v2.2.26.zip) = add2f392546450cb3d7b2cee8b4aa68cacc456308274673b61f6917539b7ded8
-SIZE (go/net_wgcf/wgcf-v2.2.26/v2.2.26.zip) = 141025
+TIMESTAMP = 1793587086
+SHA256 (go/net_wgcf/wgcf-v2.3.1/v2.3.1.mod) = 2467d0fd3b03d48b9413c9c37a5a89543e93498c531d84bfc622fdcacd2e2d00
+SIZE (go/net_wgcf/wgcf-v2.3.1/v2.3.1.mod) = 1542
+SHA256 (go/net_wgcf/wgcf-v2.3.1/v2.3.1.zip) = 8e9adea30f77b1a9e5f34c2aa06c4b72b071f04cb252e3a2982719bdd444374c
+SIZE (go/net_wgcf/wgcf-v2.3.1/v2.3.1.zip) = 201363
